@@ -1,4 +1,14 @@
 ::Hardened.HooksMod.hook("scripts/states/world_state", function(q) {
+	q.m.HD_RumorManager <- null;
+
+	q.onInit = @(__original) function()
+	{
+		__original();
+
+		this.m.HD_RumorManager <- ::new("scripts/mods/mod_hardened/rumors/hd_rumor_manager");
+		::World.HD_RumorManager <- ::WeakTableRef(this.m.HD_RumorManager);
+	}
+
 	q.showCombatDialog = @(__original) function(_isPlayerInitiated = true, _isCombatantsVisible = true, _allowFormationPicking = true, _properties = null, _pos = null)
 	{
 		if (::World.Assets.m.IsAlwaysShowingScoutingReport)

@@ -1,5 +1,5 @@
 ::Hardened.HooksMod.hook("scripts/entity/world/settlements/buildings/tavern_building", function(q) {
-	q.m.MaximumRumors = 5;	// In API-Hardened this is 3
+	q.m.MaximumRumors = 20;	// In API-Hardened this is 3
 
 	q.getRumor = @(__original) function( _isPaidFor = false )
 	{
