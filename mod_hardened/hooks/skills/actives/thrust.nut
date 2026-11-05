@@ -1,9 +1,6 @@
 ::Hardened.HooksMod.hook("scripts/skills/actives/thrust", function(q) {
-	q.create = @(__original) function()
+	q.getHitChanceModifier = @() { function getHitChanceModifier()
 	{
-		__original();
-
-	// Reforged
-		this.m.MeleeSkillAdd = 0;	// Reforged: 10
-	}
+		return 0; 	// Vanilla: 20; Reforged: 10
+	}}.getHitChanceModifier;
 });

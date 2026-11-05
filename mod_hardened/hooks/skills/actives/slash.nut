@@ -1,9 +1,6 @@
 ::Hardened.HooksMod.hook("scripts/skills/actives/slash", function(q) {
-	q.create = @(__original) function()
+	q.getHitChanceModifier = @() { function getHitChanceModifier()
 	{
-		__original();
-
-	// Reforged
-		this.m.MeleeSkillAdd = 0;	// Reforged: 5
-	}
+		return 0; 	// Vanilla: 10; Reforged: 5
+	}}.getHitChanceModifier;
 });
