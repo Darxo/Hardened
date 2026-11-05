@@ -9,10 +9,10 @@
 
 		// Switcheroo the RF_BanditMarauder ID into that of HD_BanditMarauder, to make Reforged assign the ID, that we want
 		// We must do this via switcheroo, so that the name assignment works correctly
-		local oldRF_BanditMarauder = ::Const.EntityType.RF_BanditMarauder;
-		::Const.EntityType.RF_BanditMarauder = ::Const.EntityType.HD_BanditMarauder;
+		local oldBanditMarauder = ::Const.EntityType.BanditMarauder;
+		::Const.EntityType.BanditMarauder = ::Const.EntityType.HD_BanditMarauder;
 		__original();
-		::Const.EntityType.RF_BanditMarauder = oldRF_BanditMarauder;
+		::Const.EntityType.BanditMarauder = oldBanditMarauder;
 
 		this.m.ChestWeightedContainer = ::MSU.Class.WeightedContainer([		// 100 - 110
 			[12, "scripts/items/armor/patched_mail_shirt"],

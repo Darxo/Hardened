@@ -1,3 +1,4 @@
+// The reforged hook for this perk is being sniped
 ::Hardened.HooksMod.hook("scripts/items/shields/buckler_shield", function(q) {
 	q.create = @(__original) function()
 	{

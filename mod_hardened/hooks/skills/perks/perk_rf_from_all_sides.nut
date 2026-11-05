@@ -1,7 +1,8 @@
-::Hardened.HooksMod.hook("scripts/skills/perks/perk_rf_from_all_sides", function(q) {
-	// We overwrite this because flail mastery no longer adds the perk_rf_from_all_sides no longer adds a debuff to the target
-	q.onBeforeTargetHit = @() function( _skill, _targetEntity, _hitInfo ) {}
+::Hardened.wipeClass("scripts/skills/perks/perk_rf_from_all_sides", [
+	"create",
+]);
 
+::Hardened.HooksMod.hook("scripts/skills/perks/perk_rf_from_all_sides", function(q) {
 // Hardened Functions
 	q.onReallyAfterSkillExecuted = @(__original) function( _skill, _targetTile, _success )
 	{
@@ -13,9 +14,8 @@
 		}
 	}
 
-// Reforged Functions
-	// Overwrite, because we implement a new and simpler condition for this perk
-	q.isSkillValid = @() function( _skill )
+// New Functions
+	q.isSkillValid <- function( _skill )
 	{
 		if (_skill == null) return false;
 

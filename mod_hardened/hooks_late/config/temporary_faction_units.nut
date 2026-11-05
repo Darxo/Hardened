@@ -74,9 +74,9 @@
 			"Brigand Marauder",
 			"Brigand Marauders",
 			"hd_bandit_marauder_orientation",
-			::Const.EntityType.getDefaultFaction(::Const.EntityType.RF_BanditMarauder),
+			::Const.EntityType.getDefaultFaction(::Const.EntityType.BanditMarauder),
 			"scripts/entity/tactical/enemies/rf_bandit_marauder_tough",
-			::Const.EntityType.RF_BanditMarauder
+			::Const.EntityType.BanditMarauder
 		);
 	}
 

@@ -56,21 +56,21 @@
 		}
 	);
 
-	// scripts/entity/tactical/enemies/rf_bandit_marauder
-	::Reforged.Entities.editEntity("RF_BanditMarauder",
+	// scripts/entity/tactical/enemies/bandit_marauder
+	::Reforged.Entities.editEntity("BanditMarauder",
 		{
-			Cost = 35, 		// Reforged: 26
-			Strength = 35, 	// Reforged: 36
+			Cost = 35, 		// Vanilla: 22; Reforged: 26
+			Strength = 35, 	// Vanilla: 28; Reforged: 36
 		},
 		{
-			XP = 350 * ::Hardened.Global.FactionExperience.Brigands, // Reforged: 300
-			Hitpoints = 85, // Reforged: 85
-			Bravery = 70, // Reforged: 70
-			Stamina = 130, // Reforged: 130
-			MeleeSkill = 85, // Reforged: 80
-			RangedSkill = 65, // Reforged: 65
+			XP = 350 * ::Hardened.Global.FactionExperience.Brigands, // Vanilla: 350; Reforged: 300
+			Hitpoints = 85,		// Reforged: 85
+			Bravery = 70,		// Reforged: 70
+			Stamina = 130,		// Reforged: 130
+			MeleeSkill = 85,	// Vanilla: 75; Reforged: 80
+			RangedSkill = 65,	// Reforged: 65
 			MeleeDefense = 15,	// Reforged: 15
-			RangedDefense = 0, // Reforged: 0
+			RangedDefense = 0,	// Vanilla: 10; Reforged: 0
 			Initiative = 110,	// Reforged: 115
 		}
 	);

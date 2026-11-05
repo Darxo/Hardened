@@ -45,3 +45,9 @@
 	// Completely Revert Reforged damage bonus and special hit effects for throwing attacks
 	::Hardened.snipeHook("scripts/skills/perks/perk_mastery_throwing", "mod_reforged");
 }
+
+// Items
+{
+	// Revert Reforged tooltip about double grip being activated
+	::Hardened.snipeHook("scripts/items/shields/buckler_shield", "mod_reforged");
+}

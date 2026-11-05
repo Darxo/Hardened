@@ -66,11 +66,6 @@
 			local entry = _list[index];
 			switch (entry.S)
 			{
-				case "weapons/rf_poleaxe":
-				{
-					_list.remove(index);	// We prevent any poleaxes from being sold at all
-					break;
-				}
 				case "weapons/rf_battle_axe":
 				{
 					entry.R = 40;	// Down from 40-85

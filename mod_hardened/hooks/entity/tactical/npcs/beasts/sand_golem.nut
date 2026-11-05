@@ -15,13 +15,21 @@
 
 	q.grow = @(__original) function( _instant = false )
 	{
+		local revertReforge = this.m.Size == 2;
 		__original(_instant);
+
+		// Revert the stalwart perk addition from reforged
+		if (revertReforge) this.m.Skills.removeByStackByID("perk.stalwart");
+
 		this.HD_onSizeChanged();
 	}
 
 	q.shrink = @(__original) function( _instant = false )
 	{
+		// Revert the stalwart perk removal from reforged
+		if (this.m.Size == 3) this.m.Skills.addByStack(::new("scripts/skills/perks/perk_stalwart"));
 		__original(_instant);
+
 		this.HD_onSizeChanged();
 	}
 

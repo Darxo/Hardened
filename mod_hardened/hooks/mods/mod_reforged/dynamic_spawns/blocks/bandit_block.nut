@@ -20,7 +20,7 @@
 
 {	// UnitBlock.RF.BanditBoss
 	local banditBoss = ::Reforged.Spawns.UnitBlocks["UnitBlock.RF.BanditBoss"];
-	banditBoss.DynamicDefs.Units.insert(0, { BaseID = "Unit.RF.RF_BanditMarauder" });		// T4 Balanced Bandit is new lowest tier for bandit leader
+	banditBoss.DynamicDefs.Units.insert(0, { BaseID = "Unit.RF.BanditMarauder" });		// T4 Balanced Bandit is new lowest tier for bandit leader
 	banditBoss.DynamicDefs.Units[1].StartingResourceMin <- 250;		// Prevent too early upgrading into second tier
 	banditBoss.TierWidth <- 2;		// Reforged: unrestricted;
 }

@@ -8,7 +8,6 @@
 
 		this.m.WeaponWeightContainer = ::MSU.Class.WeightedContainer([
 			[12, "scripts/items/weapons/fencing_sword"],
-			[12, "scripts/items/weapons/rf_estoc"],
 		]);
 	}
 
@@ -31,7 +30,6 @@
 		{
 			local weapon = ::MSU.Class.WeightedContainer([
 				[12, "scripts/items/weapons/named/named_fencing_sword"],
-				[12, "scripts/items/weapons/named/named_rf_estoc"],
 			]).roll();
 			this.getItems().equip(::new(weapon));
 		}

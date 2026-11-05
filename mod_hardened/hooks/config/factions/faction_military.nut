@@ -255,20 +255,25 @@
 	::Const.Tactical.Actor.Greatsword.Initiative = 115;
 }
 
-// scripts/entity/tactical/humans/rf_man_at_arms
-{
-	// Mandatory stats
-	::Const.Tactical.Actor.RF_ManAtArms.XP = 500 * ::Hardened.Global.FactionExperience.Nobles;
-	::Const.Tactical.Actor.RF_ManAtArms.ActionPoints = 9;
-	::Const.Tactical.Actor.RF_ManAtArms.Hitpoints = 100;
-	::Const.Tactical.Actor.RF_ManAtArms.Bravery = 70;
-	::Const.Tactical.Actor.RF_ManAtArms.Stamina = 150;
-	::Const.Tactical.Actor.RF_ManAtArms.MeleeSkill = 85;
-	::Const.Tactical.Actor.RF_ManAtArms.RangedSkill = 50;
-	::Const.Tactical.Actor.RF_ManAtArms.MeleeDefense = 30;
-	::Const.Tactical.Actor.RF_ManAtArms.RangedDefense = 20;
-	::Const.Tactical.Actor.RF_ManAtArms.Initiative = 110;
-}
+// scripts/entity/tactical/humans/man_at_arms
+::Reforged.Entities.editEntity("ManAtArms",
+	{
+		Cost = 50, 		// Vanilla: 25; Reforged: 30
+		Strength = 50, 	// Vanilla: 30; Reforged: 35
+		Variant = 2,	// Reforged: 1
+	},
+	{
+		XP = 500 * ::Hardened.Global.FactionExperience.Nobles, // Vanilla: 250; Reforged: 400
+		Hitpoints = 100,	// Vanilla: 90; Reforged: 85
+		Bravery = 70,		// Reforged: 70
+		Stamina = 150,		// Vanilla: 120; Reforged: 130
+		MeleeSkill = 85,	// Vanilla: 70; Reforged: 85
+		RangedSkill = 50,	// Reforged: 50
+		MeleeDefense = 30,	// Vanilla: 10; Reforged: 20
+		RangedDefense = 20,	// Vanilla: 5; Reforged: 0
+		Initiative = 110,	// Reforged: 110
+	}
+);
 
 // scripts/entity/tactical/humans/rf_herald
 {

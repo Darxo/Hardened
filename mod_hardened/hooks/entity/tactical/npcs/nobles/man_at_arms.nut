@@ -1,7 +1,7 @@
 // Hardened completely redesign most NPCs
 // For that we overwrite the core generation functions onInit, makeMiniboss, assignRandomEquipment and onSpawned because we completely disregard Reforged or Vanillas design
 
-::Hardened.HooksMod.hook("scripts/entity/tactical/humans/rf_man_at_arms", function(q) {
+::Hardened.HooksMod.hook("scripts/entity/tactical/humans/noble_man_at_arms", function(q) {
 	q.create = @(__original) function()
 	{
 		__original();
@@ -94,7 +94,7 @@
 	{
 		// Tweak Base Properties
 		local b = this.getBaseProperties();
-		b.setValues(::Const.Tactical.Actor.RF_ManAtArms);
+		b.setValues(::Const.Tactical.Actor.ManAtArms);
 
 		// Generic Perks
 		this.getSkills().add(::new("scripts/skills/perks/perk_rotation"));

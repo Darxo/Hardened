@@ -1,11 +1,11 @@
 // Hardened completely redesign most NPCs
 // For that we overwrite the core generation functions onInit, makeMiniboss, assignRandomEquipment and onSpawned because we completely disregard Reforged or Vanillas design
 
-::Const.Strings.EntityName[::Const.EntityType.RF_BanditMarauder] = "Brigand Highwayman";
-::Const.Strings.EntityNamePlural[::Const.EntityType.RF_BanditMarauder] = "Brigand Highwaymen";
+::Const.Strings.EntityName[::Const.EntityType.BanditMarauder] = "Brigand Highwayman";
+::Const.Strings.EntityNamePlural[::Const.EntityType.BanditMarauder] = "Brigand Highwaymen";
 
 // Brigand Highwayman - Balanced Brigand - Tier 4 (Reforged: Brigand Marauder)
-::Hardened.HooksMod.hook("scripts/entity/tactical/enemies/rf_bandit_marauder", function(q) {
+::Hardened.HooksMod.hook("scripts/entity/tactical/enemies/bandit_marauder", function(q) {
 	q.create = @(__original) function()
 	{
 		this.m.Bodies = ::Const.Bodies.Skinny;	// Reforged ::Const.Bodies.AllMale
@@ -111,7 +111,7 @@
 	{
 		// Tweak Base Properties
 		local b = this.getBaseProperties();
-		b.setValues(::Const.Tactical.Actor.RF_BanditMarauder);
+		b.setValues(::Const.Tactical.Actor.BanditMarauder);
 
 		// Generic Perks
 		this.getSkills().add(::new("scripts/skills/perks/perk_rf_bully"));
