@@ -8,8 +8,11 @@
 			{	// Feat: Offering the dude to join the company now actually makes him join the company
 				if (screen.ID == "K")
 				{
-					screen.Text = screen.Text.slice(0, screen.Text.find("Get it?%SPEECH_OFF%"));
-					screen.Text += "Get it?%SPEECH_OFF%You take a closer look at the guy and find that he wasn\'t kidding, its half made of wood! Still, whatever madness drives him makes you think he might just be useful.%SPEECH_ON%Alright then, %idiot%. Welcome to the %companyname%.%SPEECH_OFF%";
+					if (_text.find("Get it?%SPEECH_OFF%") != null)
+					{
+						screen.Text = screen.Text.slice(0, screen.Text.find("Get it?%SPEECH_OFF%"));
+						screen.Text += "Get it?%SPEECH_OFF%You take a closer look at the guy and find that he wasn\'t kidding, its half made of wood! Still, whatever madness drives him makes you think he might just be useful.%SPEECH_ON%Alright then, %idiot%. Welcome to the %companyname%.%SPEECH_OFF%";
+					}
 
 					local oldStart = screen.start;
 					screen.start = function( _event ) {
