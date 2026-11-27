@@ -900,3 +900,16 @@ Mod Description:
 - give geists combo, so that they can melee attack and scream at the same time
 
 - give flying skulls a spawnlist registering, so that they can be spawned naturally with combat simulator
+
+- check if js is able to open the explorer at a certain position
+
+- Event/Contract Determinism
+	- Make events/contracts seeded
+		- When they trigger, a seed for them is rolled and saved globally
+		- Any event page interaction (start() and the option trigger) use a rolled seed originating from that one
+		- Some event actions can't be (easily) seeded, like
+	- Trigger autosaves when events trigger
+		- Save the event seed and event id as a world flag whenever it triggers, before the save happens
+		- Force the same event to trigger again and again with the same seed, whenever you load that save
+		- That way, those events can't be savescummed/alt+f4'ed anymore
+		- Though you can now choose a different path, if you like
