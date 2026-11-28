@@ -30,6 +30,10 @@
 
 # Changelog
 
+1.26.5
+	- Fix **Sunken Library** fight not loading correctly
+	- Fix incompatibility with some language mods when trying to enter **Ancient Temple** location
+
 1.26.4
 	- Streamline perk descriptions for **Steelbrow** and **Crippling Strikes**
 	- Streamline injury threshold related descriptions in **Iron Jaw** and **Stab**
