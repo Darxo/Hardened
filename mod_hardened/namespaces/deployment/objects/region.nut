@@ -273,6 +273,11 @@
 			if (tile.IsEmpty) continue;
 			if (_onlyVisionBlocking && !tile.getEntity().isBlockingSight()) continue;
 
+			// This can happen, when a BeforeSpawn callback spawns entities where the player characters are supposed to spawn
+			if (tile.IsOccupiedByActor)
+			{
+				tile.getEntity().die();
+			}
 			tile.removeObject();
 		}
 	}
