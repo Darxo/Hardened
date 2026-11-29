@@ -39,4 +39,10 @@
 		__original();
 		this.m.HitStacks = 1;
 	}
+
+// MSU Functions
+	// Overwrite, because we don't wanna display this perks effect as hitfactors. It is already displayed as direct stats
+	q.onGetHitFactorsAsTarget = @() function( _skill, _targetTile, _tooltip )
+	{
+	}
 });
