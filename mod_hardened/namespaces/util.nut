@@ -369,16 +369,18 @@
 // Replace %randomname% with a random name from ::Const.Strings.CharacterNames
 ::Hardened.util.findUnusedMercenaryName <- function()
 {
-	local unusedNames = [];
+	local mercNames = clone ::Const.Strings.MercenaryCompanyNames;
+	::MSU.Array.shuffle(mercNames);
 
 	local randName = ::MSU.Array.rand(::Const.Strings.CharacterNames);
-	foreach (mercName in ::Const.Strings.MercenaryCompanyNames)
+	local allWorldEntities = ::Hardened.util.getAllWorldEntities();
+	foreach (mercName in mercNames)
 	{
 		mercName = ::MSU.String.replace(mercName, "%randomname%", randName);
 		if (mercName == ::World.Assets.getName()) continue;
 
 		local skipName = false;
-		foreach (worldParty in ::Hardened.util.getAllWorldEntities())
+		foreach (worldParty in allWorldEntities)
 		{
 			if (mercName == worldParty.getName())
 			{
@@ -388,10 +390,10 @@
 		}
 		if (skipName) continue;
 
-		unusedNames.push(mercName);
+		return mercName;
 	}
 
-	return ::MSU.Array.rand(unusedNames);
+	return ::MSU.Array.rand(mercNames);		// This should never be hit
 }
 
 ::Hardened.util.getAllWorldEntities <- function()
