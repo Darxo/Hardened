@@ -66,4 +66,24 @@
 
 		return false;
 	}
+
+	// Return the first opposing pair of world parties in a given _combat. If none were found, return null
+	q.HD_getRandomOpponentPair <- function( _combat )
+	{
+		foreach (firstCombatant in _combat.Combatants)
+		{
+			if (::MSU.isNull(firstCombatant.Party)) continue;
+
+			foreach (secondCombatant in _combat.Combatants)
+			{
+				if (::MSU.isNull(secondCombatant.Party)) continue;
+				if (firstCombatant.Party.getID() == secondCombatant.Party.getID()) continue;
+				if (firstCombatant.Party.isAlliedWith(secondCombatant.Party)) continue;
+
+				return [firstCombatant.Party, secondCombatant.Party];
+			}
+		}
+
+		return null;
+	}
 });
