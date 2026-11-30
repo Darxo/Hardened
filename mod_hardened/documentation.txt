@@ -30,6 +30,17 @@
 
 # Changelog
 
+1.27.0
+	- Completely rework the Rumor System
+		- The first rumor you get for free in any tavern now never contains useful information
+		- Any rumor you pay for now always contains useful information
+		- If no rumor with useful information could be generated, then you will receive a useless rumor
+		- Rework all vanilla rumor types to pick random valid targets, instead of going for the closest ones
+		- Improve overall moddability of the rumor system
+	- Add **Nearby Battle** rumor. It gives you information about a random nearby battle within 20 tiles
+	- Add **Nearby Party** rumor. It gives you information about a random nearby party within 20 tiles
+	- Add **Undiscovered Settlement** rumor. It gives you information about a random undiscovered settlement within 50 tiles
+
 1.26.5
 	- Fix **Sunken Library** fight not loading correctly
 	- Fix incompatibility with some language mods when trying to enter **Ancient Temple** location
