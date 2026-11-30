@@ -17,6 +17,7 @@
 		::Const.Combat.GlobalXPMult = 1.0;		// Vanilla: 0.85
 		::Const.Combat.SpawnArrowDecalAttempts = 10;	// In Vanila this is 3; potentially causing several missiles producing now decal on impact. Not sure why though
 		::Const.Combat.WeaponSpecFatigueMult = 1.0;		// We set this to 1.0 to deactivate the vanilla/modular-vanilla way of applying the fatigue discount
+		::Const.Combat.DiversionSpreadMinDist = 3;		// Vanilla: 4; Shooting at targets at 3 tiles distance now applies the same generic divertion rules instead of always diverting to the tile behind the target
 
 		// Vanilla Fix: Enforce an unpayably high AP cost for moving through impassable terrain
 		// Vanilla defines 0 as the value for impassable terrain but this is not enforced everywhere correctly
