@@ -92,6 +92,25 @@
 		return ret;
 	}
 
+	q.onScheduledProjectileSpawned = @(__original) function( _info )
+	{
+		local mockObject;
+		mockObject = ::Hardened.mockFunction(_info.TileHit, "spawnDetail", function(...) {
+			if (vargv.len() == 3 && vargv[1] == 0)
+			{
+				local ret = mockObject.original(vargv[0], vargv[1], vargv[2]);
+				// Vanilla Fix: Flip projectile decal correctly
+				// The third parameter of spawnDetail does not flip the decal at all, no matter what is passed. So we flip it manually
+				ret.setHorizontalFlipping(vargv[2]);
+				return { done = true, value = ret };
+			}
+		});
+
+		__original(_info);
+
+		mockObject.cleanup();
+	}
+
 // Modular Vanilla Functions
 	/* This change will make it so both, armor and health damage use the exact same base damage roll
 	 * No longer is it possible to low-roll on armor damage and high-roll on the hightpoint damage part.
