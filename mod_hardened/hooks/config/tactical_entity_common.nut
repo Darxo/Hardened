@@ -1,16 +1,4 @@
 {	// Hooks
-	local oldOnApplyFire = ::Const.Tactical.Common.onApplyFire;
-	::Const.Tactical.Common.onApplyFire = function( _tile, _entity )
-	{
-		local burnedRootEffect = ::Const.Tactical.Common.removeRooted(_entity);
-		if (burnedRootEffect != null)
-		{
-			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_entity) + " breaks free (Flames burn away " + burnedRootEffect.getName() + ")");
-		}
-
-		oldOnApplyFire(_tile, _entity);
-	}
-
 	local oldOnApplyMiasma = ::Const.Tactical.Common.onApplyMiasma;
 	::Const.Tactical.Common.onApplyMiasma = function( _tile, _entity )
 	{

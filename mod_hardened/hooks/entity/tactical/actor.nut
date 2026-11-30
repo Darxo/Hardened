@@ -67,6 +67,7 @@
 	{
 		__original();
 		this.getSkills().add(::new("scripts/skills/special/hd_direct_damage_limiter"));
+		this.getSkills().add(::new("scripts/skills/special/hd_burnable_roots_effect"));
 
 		// This is one of the few function given to entities somewhere after create() but before onInit()
 		local oldSetDiscovered = this.setDiscovered;
