@@ -272,6 +272,9 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Thresh** no longer has 20% chance to stun on a hit
 - **Throw Axe** now has a 50% chance to decapitate (up from 0%) and 25% chance to disembowel (up from 0%)
 - **Throw Net** now costs 4 Action Points (down from 5), has a Range of 3 (up from 2) and no longer requires the targets Base Reach to be below a certain value
+- **Unleash Wardog** (from **Wardog** item) now costs 1 AP (down from 3) and 5 Fatigue (down from 15). The **Wardog** item now applies -2 AP while not unleashed
+- **Unleash Warhound** (from **Warhound** item) now costs 1 AP (down from 3) and 5 Fatigue (down from 15). The **Warhound** item now applies -2 AP while not unleashed
+- **Unleash Wolf** (from **Wolf** item) now costs 1 AP (down from 3) and 5 Fatigue (down from 15). The **Wolf** item now applies -2 AP while not unleashed
 - **Unnerving Presence** (From Barrowkin Huskarl) now has +0 Difficulty for the Morale Check it inflicts (down from +10)
 - **Wail** (from **Klagmutter**) now costs 5 Action Points (down from 6)
 - **Weave Web** (from **Webknecht**) now costs 50 Fatigue (up from 25). It no longer has any cooldown
@@ -480,6 +483,7 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Bowyer** now has -5 minimum Hitpoints (down from 0), +15 minimum Ranged Skill (up from +10) and +15 maximum Ranged Skill (up from +10)
 - **Butcher** loses the Hitchance Bonus with **Butchers Cleaver**
 - **Farmhand** loses the Hitchance Bonus with **Pitchforks** and **Hooked Blades**
+- **Hedge Knight** now has 67 minimum Hitpoints (up from 62)
 - **Indebted** now randomly roll any one of the exclusive perk groups (except pauper). Their stat ranges are reverted to how they are in vanilla
 - **Lumberjack** loses the Hitchance Bonus with **Woodcutter's Axe** and **Hatchet**
 - **Miner** loses the Hitchance Bonus with **Pickaxe**
@@ -875,7 +879,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 
 ## Retinue/Follower
 
-- **Agent Follower** no longer reveals Contracts or Situations in all Settlements. She now makes Tavern Rumors more useful, grants +1 Maximum Contracts in Settlements and makes Civilian Contracts refresh 1 day sooner
+- **Agent Follower** no longer reveals Contracts or Situations in all Settlements. She now makes Tavern Rumors 20% cheaper, allows you to take +5 Tavern Rumors per cycle, grants +1 Maximum Contracts in Settlements and makes Civilian Contracts refresh 1 day sooner
 - **Alchemist** now costs 3500 Crowns (up from 2500)
 - **Blacksmith** now costs 3500 Crowns (up from 3000). He no longer requires you to repair 5 items in a town. Instead he now requires you to use 5 paint or attachements. he grants 50% more Repair Speed (up from 20% more). He no longer grants a tool consumption discount. He now grants +50 storage space for Tools.
 - **Bounty Hunter** now costs 2500 Crowns (down from 4000). He now grants +5% for enemies to become champions (up from +3%). He no longer grants Crowns when you kill champions
@@ -1125,6 +1129,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - Every Defender of a Location which was fortified now gets a new **Defenders Advantage** effect for that fight, which grants +2 Vision and +10 Resolve
 - **Wait** now debuffs the actual Initiative by 25% until the start of that brothers next turn
 - Equipped Ammo Items can no longer be dropped to the ground or into an empty inventory slot
+- Missing with a ranged attack at a range of 3 tiles now diverts it to a random tile around the target, instead of always hitting directly behind it
 - **Swamp** tiles no longer reduce Melee Skill by 25%. Instead they now reduce Initiative by 25%
 - The **Hidden** effect (granted by certain tiles) now also provides +10 Ranged Defense and it lists enemies that you are currently revealed to
 - Change XPValue of Player Characters to scale faster from regular levels and slower from veteran levels (past 11). This is mainly relevant for morale checks from movement and from a kill/death
@@ -1138,7 +1143,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - Dying or Fleeing characters no longer trigger negative morale checks for their allies if the distance between them is greater than the vision of the receiving ally
 - Characters no longer gain +1 additional Resolve against morale checks from fleeing allies, per ally in the battlefield
 - Resurrecting Corpses can no longer knock back characters that are rooted or immune to Displacement. Instead they delay their resurrection
-- Burning Damage (Fire Pot, Burning Arrow, Burning Ground) now remove all root-like effects from the targets
+- Fire Damage (e.g. Burning Ground, Flaming Arrow, Firelance) now remove all root-like effects from the targets
 - Characters which are not visible to the player will no longer produce blood effects, idle sounds or death sounds
 - Prevent most skills from playing sounds while their user is hidden
 - Completely rework, how Melee Weapons worn by player characters lose Condition on an Attack. As long as the Attack does not ignore armor (like puncture), the weapon will always lose condition, if the Armor on the body part hit has at least 1 Condition remaining after the attack.
@@ -1203,8 +1208,6 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 	- Small Settlements now need a distance of 10 Tiles between each other (down from 12)
 - Resources of Settlements now scale 100% with the WorldDifficulty (up from 50% of it)
 - Try out now costs 100% more. You can now dismiss recruits after you tried them out to make room for new recruits
-- You can now get up to 6 **Tavern Rumors** every cycle (up from 4)
-- **Tavern Rumors** now have a linearly scaling cost. Each paid rumor costs an amount based on the standard (vanilla) rumor price, multiplied by the number of the paid rumor you are about to buy
 - Armorsmiths will now sometimes sell Named Shields
 - Southern Armorsmiths now sometimes sell **Assassins Robes**, **Gladiator Harness** and **Padded Armor Pieces**
 - Marketplaces now sell **Crude Javelins** instead of regular **Javelins**
@@ -1218,6 +1221,26 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - Nets sold by **Fletcher** now have a price multiplier of 2.0 (down from 3.0)
 - Any settlement which does not produce any regular item currently will count as producing **Crowns**, so their caravans will transport stacks of crowns instead of transporting nothing
 - Discovering a location now also discovers all factions belonging to it for the purpose of the Faction & Relation screen
+
+### Rumors
+
+- Completely rework the Tavern Rumor System
+	- The first rumor you get for free in any tavern now never contains useful information
+	- Any rumor you pay for now always contains useful information
+	- A depleted rumor category now makes other rumor categories more likely, instead of producing useless rumors
+	- If all rumor categories are depleted, then you will receive a useless rumor
+	- Rework all vanilla rumor types to pick random valid targets, instead of going for the closest ones
+	- Buying more rumors while at the maximum for the day no longer wastes crowns
+	- Displays how many rumors you received so far
+	- You can now get up to 5 **Tavern Rumors** every cycle (up from 4)
+	- **Tavern Rumors** now have a linearly scaling cost. Each paid rumor costs an amount based on the standard (vanilla) rumor price, multiplied by the number of the paid rumor you are about to buy
+- Add **Nearby Battle** rumor. It gives you information about a random nearby battle within 20 tiles
+- Add **Nearby Party** rumor. It gives you information about a random nearby party within 20 tiles
+- Add **Undiscovered Settlement** rumor. It gives you information about a random undiscovered settlement within 50 tiles
+- **Named Item** rumor now targets locations up to 30 tiles away (up from 20). Add new fallback rumors for any Factions that has otherwise no rumors of this type
+- **Nearby Location** rumor now only targets undiscovered locations. It now only targets locations up to 30 tiles away (down from unlimited)
+- **Settlement Situation** rumor now only targets settlements up to 50 tiles away (down from unlimited)
+- **Legendary Location** rumor now chooses a random legendary location (previously closest) up to 50 tiles away (down from umlimited). It is now 50% less likely to appear compared to every other category
 
 ### Attached Locations
 
@@ -1411,7 +1434,7 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 ## Tactical Scenarios
 
 - Add **Follow the Tracks** Scenario for practicing a typical early game contract encounter
-- Add Scenarios for the following legendary locations, to get a preview or refresher for what to expect in them: **Kraken**, **Ijirok**, **Sunken Library**, **Icy Cave**, **Witch Hut**, **Black Monolith**, **Abandoned Village**, **Artifact Reliquary**, **Goblin City** and **Watermill**
+- Add Scenarios for the following legendary locations, to get a preview or refresher for what to expect in them: **Kraken**, **Ijirok**, **Sunken Library**, **Icy Cave**, **Witch Hut**, **Abandoned Village**, **Artifact Reliquary**, **Goblin City** and **Watermill**
 
 ## Other
 
@@ -1522,7 +1545,7 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - **Armored Wiederganger** now display their complete name during battle, instead of just **Wiederganger**
 - Add Setting (off) for making the hotkeys for **Wait** fire continuously, instead of only when released
 - Improve saturation of tactical hollenhund sprite and make transparency values less random
-- Slightly lower sound pitch of barbarian king and barbarian chosen
+- Slightly lower sound pitch of barbarian king and barbarian chosen. Slightly increase volume of barbarian king
 - Reduce the Attack sfx volume of Wardogs and Warhounds by 20%
 - Lower size and alpha value of blizzard special effects
 - Change the name of all tactical objects called "Brush" into "Bush"
@@ -1534,7 +1557,6 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - Display tooltips for the effects for all common settlement Situations
 - Items that you bought or sold can now be sold or bought back for the exact same price as long as you didn't leave the town
 - Add Setting (on) for displaying and adjusting a Waypoint that indicates, where your character on the world map is currently moving to
-- The Tavern now displays to you how many rumors you received so far
 - Display terrain type name and day/night status in the subtitle of combat dialog
 - Display Noble Faction Banner in the tooltip of Mercenary Parties
 - Display contract difficulty tier in the contract details on the world map
@@ -1588,6 +1610,7 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - Display the Player Strength in the roster tooltip
 - Attached Locations now list the items they produce in their tooltip
 - Add sound effect when unlocking a perk
+- Play a sound effect after finishing to load a campaign
 - Destroyed attached locations now display their original name, instead of just being called "Ruins"
 - Add Setting (on) for marking named/legendary helmets/armor or armor with attachments as to-be-repaired whenever it enters your inventory
 - Add Setting (on) to display food duration (in days), repair cost and minimum medicine cost in brackets behind those supply values

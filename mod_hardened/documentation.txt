@@ -30,6 +30,34 @@
 
 # Changelog
 
+1.27.0
+	- Completely rework the Rumor System
+		- The first rumor you get for free in any tavern now never contains useful information
+		- Any rumor you pay for now always contains useful information
+		- A depleted rumor category now makes other rumor categories more likely, instead of producing useless rumors
+		- If all rumor categories are depleted, then you will receive a useless rumor
+		- Rework all vanilla rumor types to pick random valid targets, instead of going for the closest ones
+		- Buying more rumors while at the maximum for the day no longer wastes crowns
+		- Improve overall moddability of the rumor system
+	- Add **Nearby Battle** rumor. It gives you information about a random nearby battle within 20 tiles
+	- Add **Nearby Party** rumor. It gives you information about a random nearby party within 20 tiles
+	- Add **Undiscovered Settlement** rumor. It gives you information about a random undiscovered settlement within 50 tiles
+	- **Named Item** rumor now targets locations up to 30 tiles away (up from 20). Add new fallback rumors for any Factions that has otherwise no rumors of this type
+	- **Nearby Location** rumor now only targets undiscovered locations. It now only targets locations up to 30 tiles away (down from unlimited)
+	- **Settlement Situation** rumor now only targets settlements up to 50 tiles away (down from unlimited)
+	- **Legendary Location** rumor now chooses a random legendary location (previously closest) up to 50 tiles away (down from umlimited). It is now 50% less likely to appear compared to every other category
+	- Receiving any amount of fire damage now remove any rooted effect from any character
+	- Missing with a ranged attack at a range of 3 tiles now diverts it to a random tile around the target, instead of always hitting directly behind it
+	- Unleashable **Wardog**, **Wardhound** and **Wolf** items no longer grant -3 Stamina. Instead they now grant -2 Action Points
+	- Unleashing a  **Wardog**, **Wardhound** and **Wolf** now costs 1 Action Point (down from 3) and 5 Fatigue (down from 15)
+	- **Hedge Knight** Background now has 67 minimum Hitpoints (up from 62)
+	- Play a sound effect after finishing to load a campaign
+	- Slightly increase sound effect volume of barbarian king
+	- Remove currently broken black monolith tactical scenario fight
+	- Add `tavern_building::HD_onPaidForNewRumor()` event which triggers whenever the player successfully paid for a new rumor
+	- Add `situation::HD_getRemainingDuration()` which returns the remaining during of this situation in BB seconds
+	- Add `comnbat_manager::HD_getRandomOpponentPair(_combat)` which returns an array of two random opposing parties from a world combat, or null otherwise
+
 1.26.6
 	- Hide hitfactor tooltip for **Survival Instinct** perk
 	- Fix(Vanilla): projectile decals on the ground from east-to-west not being flipped correctly
