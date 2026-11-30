@@ -26,6 +26,7 @@
 		this.m.HelmetConditionRoll = this.m.ChestConditionRoll;
 
 		this.m.SoundPitch = 0.85;	// Vanilla: 0.95
+		this.m.SoundVolumeOverall = 1.1;	// Vanilla: 1.0
 	}
 
 	// Overwrite, because we completely replace Reforged stats/skill adjustments with our own
