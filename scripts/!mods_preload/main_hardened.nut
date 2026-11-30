@@ -217,7 +217,7 @@
 }
 
 /// [[nodiscard]] Change the behavior of an existing function for a limited number of times
-/// @important You should always call the cleanup() of this functions return value once you know you are done
+/// @important You must always call the cleanup() function of this functions return value once you know you are done
 ///
 ///	_object must either be a table or an instance (delegation is allowed) containing the function _functionName somewhere in it
 ///	_functionName is the name of the function we want to mock
@@ -251,6 +251,13 @@
 
 	// Find the actual table where the function is defined (if inheritance is at play)
 	local functionDefinitionOwner = context;
+
+	// Since isIn for instances of classes returns true, we need to get the class right away, so that mockFunction works correctly
+	if (typeof functionDefinitionOwner == "instance")
+	{
+		functionDefinitionOwner = functionDefinitionOwner.getclass();
+	}
+
 	while (!::MSU.isIn(_functionName, functionDefinitionOwner))
 	{
 		if (functionDefinitionOwner instanceof ::WeakTableRef)	// weak table check must be first
@@ -264,6 +271,12 @@
 		else if (typeof functionDefinitionOwner == "instance")
 		{
 			functionDefinitionOwner = functionDefinitionOwner.getclass();
+		}
+		else if (typeof functionDefinitionOwner == "class" && _functionName in functionDefinitionOwner)
+		{
+			// MSU Fix: ::MSU.isIn returns false for any object of type "class", even if it contains _functionName.
+			// As a fix we manually use the "in" function in this case, even though this workaround does not look any deeper
+			break;
 		}
 		else
 		{
@@ -280,11 +293,11 @@
 		if (!hasCleanupHappened)
 		{
 			hasCleanupHappened = true;
-			functionDefinitionOwner[_functionName] = oldFunction;		// Restore the original function
+			functionDefinitionOwner[_functionName] <- oldFunction;		// Restore the original function
 		}
 	}
 
-	functionDefinitionOwner[_functionName] = function (...)
+	functionDefinitionOwner[_functionName] <- function (...)
 	{
 		// Some BB Object functions will ignore the custom context and instead use their local one. But that is still correct and fine by us. They usually stop ignoring the custom context the moment, that they are hooked via Modern Hooks
 		vargv.insert(0, context);
