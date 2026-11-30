@@ -206,6 +206,9 @@
 
 		this.HD_safeUpdatePlayerVision();
 		this.m.HD_BrushRefresher = ::Hardened.Global.createBrushRefresher();
+
+		// Feat: play new-round sfx whenever the loading of a campaign finishes
+		::Sound.play(::MSU.Array.rand(::Const.Sound.NewRound));
 	}
 
 	q.onCombatFinished = @(__original) function()
