@@ -1,4 +1,6 @@
-::Hardened.wipeClass("scripts/skills/perks/perk_rf_swift_stabs");
+::Hardened.wipeClass("scripts/skills/perks/perk_rf_swift_stabs", [
+	"create",
+]);
 
 // This will dynamically adjust a dagger skill to behave like Lunge at 2 tile distance
 local hookDaggerAttack = function( _o )
@@ -226,12 +228,9 @@ local hookDaggerAttack = function( _o )
 }
 
 ::Hardened.HooksMod.hook("scripts/skills/perks/perk_rf_swift_stabs", function(q) {
-	q.create <- function()
+	q.create = @(__original) function()
 	{
-		this.m.ID = "perk.rf_swift_stabs";
-		this.m.Name = ::Const.Strings.PerkName.RF_SwiftStabs;
-		this.m.Description = ::Const.Strings.PerkDescription.RF_SwiftStabs;
-		this.m.Icon = "ui/perks/perk_rf_swift_stabs.png";
+		__original();
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
