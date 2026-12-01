@@ -1671,6 +1671,7 @@ This section talks about adjustments made to other optional mods, when present a
 - Fix "Minimum Damage" (appears on one-handed hammer attacks) not being mitigated by Melee-, Ranged- and Hitpoint Damage Mitigation
 - Fix **Battle Standard** resolve effect not updating on allies when equipping or unequipping it
 - Fix Ranged AI ignoring hitchance and expected damage, when calculating the best target to attack
+- Fix projectile decals on the ground from  projectiles going east-to-west not being flipped correctly
 - Reroll tactical map seed when Attached Locations are rebuilt
 - **Repel** can no longer push someone back in a 90° angle
 - Economic Difficulty now affects all prices instead of just some of them

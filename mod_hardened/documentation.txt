@@ -30,6 +30,12 @@
 
 # Changelog
 
+1.26.6
+	- Hide hitfactor tooltip for **Survival Instinct** perk
+	- Fix(Vanilla): projectile decals on the ground from east-to-west not being flipped correctly
+	- Fix **Ancient Temple** not being enterable
+	- Greatly improve performance of finding unused mercenary name
+
 1.26.5
 	- Fix **Sunken Library** fight not loading correctly
 	- Fix incompatibility with some language mods when trying to enter **Ancient Temple** location
