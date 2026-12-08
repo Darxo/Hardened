@@ -520,7 +520,7 @@ local adjustedDescriptions = [
 					Type = ::UPD.EffectType.Passive,
 					Description = [
 						"Sword Skills cost " + ::MSU.Text.colorizeMultWithText(::Hardened.Global.WeaponSpecFatigueMult, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]",
-						"[$ $|Skill+gash_skill] has a " + ::MSU.Text.colorPositive("50%") + " lower threshold to inflict [injuries|Concept.InjuryTemporary]",
+						"[$ $|Skill+gash_skill] becomes " + ::MSU.Text.colorPositive("100%") + " more effective at inflicting [Injuries|Concept.Injury]",
 						"[$ $|Skill+split] and [$ $|Skill+swing] gain " + ::MSU.Text.colorPositive("+10%") + " [$ $|Concept.Hitchance]",
 						"Whenever you attack an enemy whose [turn|Concept.Turn] has already started, lower their [$ $|Concept.Initiative] by a stacking " + ::MSU.Text.colorNegative("15%") + " (up to " + ::MSU.Text.colorNegative("90%") + ") until the start of their next [turn|Concept.Turn]",
 					],
