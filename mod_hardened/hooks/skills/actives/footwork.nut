@@ -8,6 +8,8 @@
 		__original();
 		this.m.Description = "Use skillful footwork to get out of danger.";
 
+		this.m.HD_IsMobilitySkill = true;
+
 		// Footwork now has a 1 round cooldown. This fixes NPCs using it multiple times a turn
 		this.m.HD_Cooldown = 1;
 	}
@@ -29,26 +31,6 @@
 			icon = "ui/icons/action_points.png",
 			text = "Costs " + ::MSU.Text.colorPositive("-1") + ::Reforged.Mod.Tooltips.parseString(" [Action Point|Concept.ActionPoints] (" + ::MSU.Text.colorizeValue(this.getActionPointModifier(), {InvertColor = true, AddSign = true}) + ") for every tile you move during your [turn|Concept.Turn], until you use this skill or end your [turn|Concept.Turn]"),
 		});
-
-		local actor = this.getContainer().getActor();
-		if (actor.getCurrentProperties().IsRooted)
-		{
-			ret.push({
-				id = 21,
-				type = "text",
-				icon = "ui/tooltips/warning.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Cannot be used because you are [rooted|Concept.Rooted]"),
-			});
-		}
-		else
-		{
-			ret.push({
-				id = 21,
-				type = "text",
-				icon = "ui/icons/unlocked_small.png",
-				text = ::Reforged.Mod.Tooltips.parseString("Cannot be used while [rooted|Concept.Rooted]"),
-			});
-		}
 
 		return ret;
 	}
