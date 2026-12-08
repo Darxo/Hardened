@@ -571,6 +571,20 @@ local adjustedDescriptions = [
 		})
 	},
 	{
+		ID = "perk.rally_the_troops",
+		Key = "RallyTheTroops",
+		Description = ::UPD.getDescription({
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Unlock [$ $|Skill+rally_the_troops]",
+					],
+				},
+			],
+		}),
+	},
+	{
 		ID = "perk.relentless",
 		Key = "Relentless",
 		Description = ::UPD.getDescription({
@@ -580,6 +594,20 @@ local adjustedDescriptions = [
 					Description = [
 						"Receive " + ::MSU.Text.colorPositive("50%") + " less [$ $|Concept.Initiative] penalty from your [Fatigue|Concept.Fatigue]",
 						"Using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] will no longer apply the [$ $|Skill+hd_wait_effect] debuff",
+					],
+				},
+			],
+		}),
+	},
+	{
+		ID = "perk.rotation",
+		Key = "Rotation",
+		Description = ::UPD.getDescription({
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Unlock [$ $|Skill+rotation]",
 					],
 				},
 			],
