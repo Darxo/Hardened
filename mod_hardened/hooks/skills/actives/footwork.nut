@@ -16,7 +16,7 @@
 
 	q.getTooltip = @(__original) function()
 	{
-		local ret = __original();
+		local ret = this.skill.getTooltip();
 
 		ret.push({
 			id = 10,
