@@ -1269,7 +1269,10 @@ local adjustedDescriptions = [
 			Effects = [{
 				Type = ::UPD.EffectType.Passive,
 				Description = [
-					"Have " + ::MSU.Text.colorPositive("5%") + " more [$ $|Concept.Hitpoints], [Stamina|Concept.MaximumFatigue], [$ $|Concept.Bravery] and [$ $|Concept.Initiative]"
+					"Have " + ::MSU.Text.colorPositive("5%") + " more [$ $|Concept.Hitpoints]",
+					"Have " + ::MSU.Text.colorPositive("5%") + " more [$ $|Concept.MaximumFatigue]",
+					"Have " + ::MSU.Text.colorPositive("5%") + " more [$ $|Concept.Bravery]",
+					"Have " + ::MSU.Text.colorPositive("5%") + " more [$ $|Concept.Initiative]",
 				],
 			}],
 		}),
