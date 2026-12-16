@@ -90,23 +90,22 @@
 			case 1:
 			{
 				baseProp.setValues(::Const.Tactical.Actor.SandGolem);
-				this.getSkills().removeByID("perk.rf_marksmanship");
-				this.getSkills().removeByID("perk.stalwart");
+				this.getSkills().removeByStackByID("perk.rf_marksmanship");
+				this.getSkills().removeByStackByID("perk.stalwart");
 				break;
 			}
 			case 2:
 			{
 				baseProp.setValues(::Const.Tactical.Actor.HD_SandGolemMedium);
-				this.getSkills().add(::new("scripts/skills/perks/perk_rf_marksmanship"));
-				this.getSkills().add(::new("scripts/skills/perks/perk_stalwart"));
+				this.getSkills().addByStack(::new("scripts/skills/perks/perk_rf_marksmanship"));
+				this.getSkills().addByStack(::new("scripts/skills/perks/perk_stalwart"));
 				break;
 			}
 			case 3:
 			{
 				baseProp.setValues(::Const.Tactical.Actor.HD_SandGolemHigh);
-				this.getSkills().add(::new("scripts/skills/perks/perk_rf_marksmanship"));
-				this.getSkills().add(::new("scripts/skills/perks/perk_stalwart"));
-
+				this.getSkills().addByStack(::new("scripts/skills/perks/perk_rf_marksmanship"));
+				this.getSkills().addByStack(::new("scripts/skills/perks/perk_stalwart"));
 				break;
 			}
 		}
