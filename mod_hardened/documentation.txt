@@ -30,6 +30,14 @@
 
 # Changelog
 
+1.27.1
+	- Streamline perk descriptions for **Rally the Troops**, **Rotation**
+	- Improve formatting for **Fruits of Labor** perk description
+	- Streamline wording in **Sword mastery** perk description related to **Gash** skill
+	- Fix **Black Monolith** not disappearing correctly after beating it
+	- Fix Retinue Screen not opening correctly while standing next to the **Black Monolith**
+	- Remove irrelevant vanilla warning in **Footwork** skill
+
 1.27.0
 	- Completely rework the Rumor System
 		- The first rumor you get for free in any tavern now never contains useful information
