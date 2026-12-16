@@ -30,3 +30,12 @@
 // Todo: design unique badlands tactical arena and engage imagery
 ::Const.World.TerrainTacticalTemplate[::Const.World.TerrainTacticalType.Badlands] = "tactical.quarry";
 ::Const.World.TerrainTacticalImage[::Const.World.TerrainTacticalType.Badlands] = "engage/engage_quarry";
+
+// Vanilla has no images defined for Badlands because it never produces such tiles.
+// In Hardened we spawn those tiles, forcing us to define some of these tiles for Features like Retinue Screen (while on those tiles) or mods like Player Hideout (when building hideout in Black Monolith)
+::Const.World.TerrainSettlementImages[::Const.World.TerrainType.Badlands] = {
+	Foreground = "ui/settlements/foreground_06",
+	Background = "ui/settlements/village_bg_07",
+	Ramp = "ui/settlements/ramp_06",
+	Mood = "ui/settlements/mood_swamp",
+};
