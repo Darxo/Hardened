@@ -90,34 +90,29 @@
 	{
 		local ret = ::Hardened.Deployment.ParticipantCollection();
 
-		{
-			local participant = ::Hardened.Deployment.Participant();
-			participant.Faction = this.getFaction();
-			foreach (troopDef in this.HD_decanusArmy())
-			{
-				participant.addTroopDef(troopDef);
-			}
-			ret.registerParticipant(participant);
-		}
+		// We must deploy the actual troop tables of this location (created by HD_refreshLineup in the order Decanus, Centurion, Legatus),
+		// because only those carry a "Party" reference. Otherwise killed units are never removed from this location and it is never destroyed
+		local troops = this.getTroops();
+		local armySizes = [
+			this.HD_decanusArmy().len(),
+			this.HD_centurionArmy().len(),
+			this.HD_legatusArmy().len(),
+		];
 
+		local startIndex = 0;
+		foreach (armySize in armySizes)
 		{
 			local participant = ::Hardened.Deployment.Participant();
 			participant.Faction = this.getFaction();
-			foreach (troopDef in this.HD_centurionArmy())
-			{
-				participant.addTroopDef(troopDef);
-			}
-			ret.registerParticipant(participant);
-		}
+			// We bypass addTroopDef on purpose: since all these troops share the same Party, it would merge them into a single participant
 
-		{
-			local participant = ::Hardened.Deployment.Participant();
-			participant.Faction = this.getFaction();
-			foreach (troopDef in this.HD_legatusArmy())
+			local endIndex = ::Math.min(startIndex + armySize, troops.len());
+			if (startIndex < endIndex)
 			{
-				participant.addTroopDef(troopDef);
+				participant.HomelessTroopDefs.extend(troops.slice(startIndex, endIndex));
 			}
 			ret.registerParticipant(participant);
+			startIndex = endIndex;
 		}
 
 		return ret;
