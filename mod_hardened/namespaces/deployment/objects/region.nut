@@ -197,33 +197,20 @@
 		}
 	}
 
-	function getAllTiles( _subRegionType = null )
+	function getAllTiles( _formationRole = null )
 	{
-		local squarecoordsArray = [];
-		foreach (key, value in this.SubRegions)
-		{
-			if (key != _subRegionType) continue;
-			squarecoordsArray.extend(value);
-		}
-
-		if (squarecoordsArray.len() == 0) squarecoordsArray = this.Tiles;	// temp solution to allow player characters spawning
-
 		local allTiles = [];
 
-		foreach (coords in squarecoordsArray)
+		local squareCoordsArray = (_formationRole == null) ? this.Tiles : this.SubRegions[_formationRole];
+		foreach (coords in squareCoordsArray)
 		{
 			if (!::Tactical.isValidTileSquare(coords.X, coords.Y)) continue;
 
-			allTiles.push(::Tactical.getTileSquare(coords.X, coords.Y));
-		}
+			// Ignore all tiles that count as impassable. Vanilla does not place such tiles, but in Hardened we define Void Tiles as such
+			local tile = ::Tactical.getTileSquare(coords.X, coords.Y);
+			if (tile.Type == ::Const.Tactical.TerrainType.Impassable) continue;	// Void tiles of the hexagon map
 
-		// Remove all tiles that count as impassable. Vanilla does not place such tiles, but in Hardened we define Void Tiles as such
-		for (local index = allTiles.len() - 1; index >= 0; --index)
-		{
-			if (allTiles[index].Type == ::Const.Tactical.TerrainType.Impassable)
-			{
-				allTiles.remove(index);
-			}
+			allTiles.push(::Tactical.getTileSquare(coords.X, coords.Y));
 		}
 
 		return allTiles;
