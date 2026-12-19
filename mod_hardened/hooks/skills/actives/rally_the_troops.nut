@@ -36,12 +36,16 @@
 			text = ::Reforged.Mod.Tooltips.parseString("[Rally|Concept.Rally] all fleeing members of your company within " + ::MSU.Text.colorPositive(this.m.HD_Radius) + " tiles"),
 		});
 
-		local resolveBonus = this.HD_getResolveBonus();
+		local resolveBonusText = "";
+		if (!::MSU.isEqual(this.getContainer().getActor(), ::MSU.getDummyPlayer()))
+		{
+			resolveBonusText = " (" + ::MSU.Text.colorPositive(this.HD_getResolveBonus()) + ")";
+		}
 		ret.push({
 			id = 12,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = ::Reforged.Mod.Tooltips.parseString("These [Morale Check|Concept.MoraleCheck] have a bonus of " + ::MSU.Text.colorizePct(this.m.HD_ResolveAsDifficultyPct) + " (" + ::MSU.Text.colorPositive(resolveBonus) + ") of your [$ $|Concept.Bravery] and " + ::MSU.Text.colorizeValue(this.m.HD_DifficultyPerDistance, {AddSign = true}) + " per tile between the target and you"),
+			text = ::Reforged.Mod.Tooltips.parseString("These [Morale Check|Concept.MoraleCheck] have a bonus of " + ::MSU.Text.colorizePct(this.m.HD_ResolveAsDifficultyPct) + resolveBonusText + " of your [$ $|Concept.Bravery] and " + ::MSU.Text.colorizeValue(this.m.HD_DifficultyPerDistance, {AddSign = true}) + " per tile between the target and you"),
 		});
 
 		ret.push({
