@@ -439,7 +439,7 @@
 				local shiftX = _combatInfo.LocationTemplate.ShiftX;
 				local shiftY = _combatInfo.LocationTemplate.ShiftY;
 				local offsetX = radius - shiftX;
-				local defenderPortrait = ::Hardened.Deployment.RegionManager.createRegion(::Hardened.Deployment.RegionShape.Portrait, 4, 12, { OffsetX = offsetX, OffsetY = -shiftY });
+				local defenderPortrait = ::Hardened.Deployment.RegionManager.createRegion(::Hardened.Deployment.RegionShape.Portrait, 4, 12, { OffsetX = offsetX, OffsetY = shiftY });
 				local defenderHexagon = ::Hardened.Deployment.RegionManager.createRegion(::Hardened.Deployment.RegionShape.Hexagon, 0, radius, { OffsetX = -shiftX, OffsetY = shiftY });
 				defenderPortrait.intersectRegion(defenderHexagon);
 				defenderPortrait.synchronizeSubRegions();
