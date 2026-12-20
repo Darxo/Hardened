@@ -8,7 +8,7 @@
 
 	constructor()
 	{
-		this.Player = [];
+		this.Player = null;
 		this.Defender = null;
 		this.EngagedAllies = [];
 		this.EngagedEnemies = [];
