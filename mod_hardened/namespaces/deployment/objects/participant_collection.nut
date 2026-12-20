@@ -27,6 +27,10 @@
 
 		if (_participant.IsLocationDefender)
 		{
+			if (this.Defender != null)
+			{
+				::logWarning("Hardened: A second location defender was registered, but only one location may take part in a combat. The previous Defender is replaced and will not be deployed");
+			}
 			this.Defender = _participant;
 			return;
 		}
