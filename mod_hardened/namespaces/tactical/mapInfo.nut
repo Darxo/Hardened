@@ -90,14 +90,14 @@
 // Public Utility Functions
 	function isFleeTile( _tile )
 	{
-		if (_tile.Type == ::Const.World.TerrainType.Impassable) return false;
+		if (_tile.Type == ::Const.Tactical.TerrainType.Impassable) return false;
 
 		local neighbors = ::MSU.Tile.getNeighbors(_tile);
 		if (neighbors.len() < 6) return true;
 
 		foreach (neighbor in ::MSU.Tile.getNeighbors(_tile))
 		{
-			if (neighbor.Type == ::Const.World.TerrainType.Impassable) return true;
+			if (neighbor.Type == ::Const.Tactical.TerrainType.Impassable) return true;
 		}
 
 		return false;
@@ -107,7 +107,7 @@
 	{
 		if (_tile.Level < 0) return true;
 		if (_tile.Level > 3) return true;
-		if (_tile.Type == ::Const.World.TerrainType.Impassable) return true;
+		if (_tile.Type == ::Const.Tactical.TerrainType.Impassable) return true;
 
 		local isCompletelyIsolated = true;
 		foreach (nextTile in ::MSU.Tile.getNeighbors(_tile))
@@ -233,7 +233,7 @@
 				local tile = ::Tactical.getTileSquare(x, y);
 				if (tile.getDistanceTo(center) > radius)
 				{
-					tile.Type = ::Const.World.TerrainType.Impassable;
+					tile.Type = ::Const.Tactical.TerrainType.Impassable;
 					tile.Subtype = ::Const.Tactical.TerrainSubtype.None;
 					tile.setBrush("");
 					tile.clear();	// Remove any details on the tile
