@@ -55,33 +55,33 @@
 		_region.clearArea(1, true);
 		_region.downsizeArea();
 
-		local allTiles = _region.getAllTiles();
-
-		local placedActors = 0;
+		// First pass: everyone takes their designated formation slot
 		foreach (player in _playerCharacters)
 		{
-			local tile = null;
-			if (_region.RandomPosition)
-			{
-				tile = _region.findEmptyTile();
-			}
-			else
-			{
-				local index = player.getPlaceInFormation();
-				if (index >= allTiles.len()) continue;
-				tile = allTiles[index];
-			}
-			if (tile == null) break;
-			if (!tile.IsEmpty) continue;
+			if (_region.RandomPosition) break;
+
+			local tile = _region.getTile(player.getPlaceInFormation());
+			if (tile == null || !tile.IsEmpty) continue;
 
 			::Tactical.addEntityToMap(player, tile.Coords.X, tile.Coords.Y);
-			++placedActors;
 		}
 
-		if (_playerCharacters.len() > placedActors)
+		// Second pass: random mode, blocked or invalid slots, duplicate slots (guests)
+		local unplaced = 0;
+		foreach (player in _playerCharacters)
 		{
-			::logWarning("Hardened: " + (_playerCharacters.len() - placedActors) + " players could not be placed because there was no space");
+			if (player.isPlacedOnMap()) continue;
+
+			local tile = _region.findEmptyTile();
+			if (tile == null)
+			{
+				++unplaced;
+				continue;
+			}
+			::Tactical.addEntityToMap(player, tile.Coords.X, tile.Coords.Y);
 		}
+
+		if (unplaced > 0) ::logWarning("Hardened: " + unplaced + " players could not be placed because there was no space");
 	}
 
 	/// Try to place all NPCs from _entityDefs into the region _region

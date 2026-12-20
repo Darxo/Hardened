@@ -229,6 +229,21 @@
 		return true;
 	}
 
+	/// Try to fetch a tile from this.Tiles at the given _index
+	/// @param _index position in this.Tiles (unfiltered, so it matches formation slot numbers). This is NOT an index into getAllTiles()
+	/// @return the usable tile at position _index of this.Tiles
+	/// @return null if it is off-map or impassable
+	function getTile( _index )
+	{
+		if (_index < 0 || _index >= this.Tiles.len()) return null;
+
+		local coords = this.Tiles[_index];
+		if (!::Tactical.isValidTileSquare(coords.X, coords.Y)) return null;
+
+		local tile = ::Tactical.getTileSquare(coords.X, coords.Y);
+		return (tile.Type == ::Const.Tactical.TerrainType.Impassable) ? null : tile;
+	}
+
 // Private
 	function rotateAllTiles( _clockwise )
 	{
