@@ -122,19 +122,16 @@
 				currentParticipant.Faction = troopDef.Faction;
 				currentParticipant.IsAlliedWithPlayer = ::World.FactionManager.isAlliedWithPlayer(troopDef.Faction);
 				currentParticipant.InCombatAlready = isInCombat;
-
-				local eType = ::Hardened.Deployment.EngagementType;
-
-				if (this.EngagementType == eType.AttackFortification || this.EngagementType == eType.DefendFortification)
-				{
-					if (currentParticipant.Faction == _combatInfo.LocationTemplate.OwnedByFaction)
-					{
-						currentParticipant.IsLocationDefender = true;
-					}
-				}
 			}
 
 			currentParticipant.addTroopDef(troopDef);
+
+			// Only the participant containing the location itself is its defender (see ParticipantCollection.Defender)
+			// Other parties of the same faction only become part of the defender, if they share its combat state and therefore its participant
+			if (this.isFortificationEngagement() && ("Party" in troopDef) && troopDef.Party.isLocation())
+			{
+				currentParticipant.IsLocationDefender = true;
+			}
 		}
 
 		if (currentParticipant != null)
@@ -371,6 +368,13 @@
 				break;
 		}
 		return null;
+	}
+
+	/// @return true if the current EngagementType has a fortified location, whose owner deploys inside it as the Defender
+	function isFortificationEngagement()
+	{
+		local eType = ::Hardened.Deployment.EngagementType;
+		return this.EngagementType == eType.AttackFortification || this.EngagementType == eType.DefendFortification;
 	}
 
 	function generateDefaultRegions( _combatInfo )
