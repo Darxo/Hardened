@@ -89,23 +89,21 @@
 	}
 
 	// Non-Player Participant Merging
-	// Compile "Participants" out of the non-player Parties from _combatInfo. Each faction results in at most one Participant
+	// Compile "Participants" out of the non-player troop entries of _combatInfo.
+	// Each combination of faction and combat state (already fighting on the world map or not) results in at most one Participant
 	function prepareAIParticipants( _combatInfo )
 	{
-		// Sort parties to get the same factions grouped together
 		local lastFaction = null;
 		local lastCombatState = null;
 		local currentParticipant = null;
 
-		local participatingAIFactions = [];
-
-		_combatInfo.Entities.sort(this.onFactionCompare);
-		// We need to loop through
+		// Group entries of the same faction and combat state together, so that a single pass can merge them
+		_combatInfo.Entities.sort(this.onTroopEntryCompare);
 		foreach (troopDef in _combatInfo.Entities)
 		{
 			local isInCombat = this.isTroopEntryInCombat(troopDef);
 
-			// Is this is a troop from a faction we haven't had yet, we create a new participant and sort its troops into it
+			// Whenever faction or combat state change, we start a new participant
 			if (lastFaction != troopDef.Faction || lastCombatState != isInCombat)
 			{
 				lastFaction = troopDef.Faction;
@@ -517,30 +515,22 @@
 		return defaultRegions;
 	}
 
-	// Exact of the vanilla ::Tactical.Entities.onFactionCompare function, because that global object is not yet available during initialisation
-	function onFactionCompare( _e1, _e2 )
+	/// Sort troop entries, so that entries of the same faction and the same combat state are next to each other
+	/// Order: factions allied with the player first, then by faction id, then entries not yet in combat before those already in combat
+	/// Note: array.sort() calls this function with the root table as 'this', so we must not use 'this' in here
+	function onTroopEntryCompare( _e1, _e2 )
 	{
-		if (this.World.FactionManager.isAlliedWithPlayer(_e1.Faction) && !this.World.FactionManager.isAlliedWithPlayer(_e2.Faction))
-		{
-			return -1;
-		}
-		else if (!this.World.FactionManager.isAlliedWithPlayer(_e1.Faction) && this.World.FactionManager.isAlliedWithPlayer(_e2.Faction))
-		{
-			return 1;
-		}
-		else
-		{
-			if (_e1.Faction < _e2.Faction)
-			{
-				return -1;
-			}
-			else if (_e1.Faction > _e2.Faction)
-			{
-				return 1;
-			}
+		local isAllied1 = ::World.FactionManager.isAlliedWithPlayer(_e1.Faction);
+		local isAllied2 = ::World.FactionManager.isAlliedWithPlayer(_e2.Faction);
+		if (isAllied1 != isAllied2) return isAllied1 ? -1 : 1;
 
-			return 0;
-		}
+		if (_e1.Faction != _e2.Faction) return (_e1.Faction < _e2.Faction) ? -1 : 1;
+
+		local isInCombat1 = ::Hardened.Deployment.DeploymentManager.isTroopEntryInCombat(_e1);
+		local isInCombat2 = ::Hardened.Deployment.DeploymentManager.isTroopEntryInCombat(_e2);
+		if (isInCombat1 != isInCombat2) return isInCombat1 ? 1 : -1;
+
+		return 0;
 	}
 
 	/// @return true if _troopDef belongs to a world party that is already fighting on the world map
