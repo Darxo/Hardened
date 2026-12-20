@@ -478,11 +478,11 @@
 				}
 
 				// The first 5 allied parties will spawn at the border together with the player
-				local allyRegions = ::Hardened.Deployment.RegionManager.createRegion(::Hardened.Deployment.RegionShape.Hexagon, 11, 12);
-				region.RandomPosition = true;
+				local allyRegion = ::Hardened.Deployment.RegionManager.createRegion(::Hardened.Deployment.RegionShape.Hexagon, 11, 12);
+				allyRegion.RandomPosition = true;
 				for (local n = 0; n < 5; ++n)
 				{
-					defaultRegions.push(allyRegions);
+					defaultRegions.push(allyRegion);
 				}
 				break;
 			}
