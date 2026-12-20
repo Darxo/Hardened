@@ -84,30 +84,25 @@
 		}
 	}
 
+	/// Try to place all NPCs from _entityDefs into the region _region
+	/// Placed elements are removed from the _entityDefs array; unplaced ones remain in it
 	function placeNPCsInFormation( _entityDefs, _region )
 	{
 		_region.clearArea(0, true);
 		_region.downsizeArea();
 
-		local placedActors = 0;
-		local entityIndex = 0;
-
 		for (local index = _entityDefs.len() - 1; index >= 0; --index)
 		{
-			local entityDef = _entityDefs[index];
-			if (_region.placeTroop(entityDef, true))
+			if (_region.placeTroop(_entityDefs[index], true))
 			{
-				++placedActors;
 				_entityDefs.remove(index);
 			}
 		}
 
 		for (local index = _entityDefs.len() - 1; index >= 0; --index)
 		{
-			local entityDef = _entityDefs[index];
-			if (_region.placeTroop(entityDef, false))
+			if (_region.placeTroop(_entityDefs[index], false))
 			{
-				++placedActors;
 				_entityDefs.remove(index);
 			}
 		}
