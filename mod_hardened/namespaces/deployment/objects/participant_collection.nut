@@ -74,16 +74,6 @@
 		this.Enemies.sort(this.onParticipantCompare);
 	}
 
-	function getAll()
-	{
-		local allParticipants = [];
-		foreach (participants in this.m)
-		{
-			allParticipants.extend(participants)
-		}
-		return allParticipants;
-	}
-
 	// Sort Participants so that the "strongest" one comes first. For know we determine this by party size
 	function onParticipantCompare( _p1, _p2 )
 	{
