@@ -306,7 +306,7 @@
 	/// If no _centerTile is passed, the center of all passed tiles as a tile is used
 	function sortByDistanceToCenter( _tileArray, _centerTile = null )
 	{
-		if (_tileArray.len() == 0) return;
+		if (_tileArray.len() == 0) return [];
 
 		if (_centerTile == null)
 		{
