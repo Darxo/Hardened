@@ -412,14 +412,16 @@
 	{
 		foreach (otherTile in _otherRegion.Tiles)
 		{
+			local isContained = false;
 			foreach (tile in this.Tiles)
 			{
-				if (::MSU.deepEquals(tile, otherTile)) continue;
+				if (!::MSU.deepEquals(tile, otherTile)) continue;
 
-				// Todo: check for duplicates
-				this.Tiles.push(otherTile);
+				isContained = true;
 				break;
 			}
+
+			if (!isContained) this.Tiles.push(otherTile);
 		}
 	}
 
