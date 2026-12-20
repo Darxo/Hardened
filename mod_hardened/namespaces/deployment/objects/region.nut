@@ -126,7 +126,7 @@
 
 		foreach (key, value in this.SubRegions)
 		{
-			this.sortByDistanceToCenter(value, centerTile);
+			this.sortByDistanceToTile(value, centerTile);
 		}
 
 		switch (this.Shape)
@@ -302,26 +302,10 @@
 		}
 	}
 
-	/// Sort all tile in _tileArray, so that the tile which is the closest to a center tile comes first
-	/// If no _centerTile is passed, the center of all passed tiles as a tile is used
-	function sortByDistanceToCenter( _tileArray, _centerTile = null )
+	/// Sort all tile in _tileArray, so that the tile which is the closest to the _targetTile comes first
+	function sortByDistanceToTile( _tileArray, _targetTile )
 	{
 		if (_tileArray.len() == 0) return [];
-
-		if (_centerTile == null)
-		{
-			local center = { X = 0, Y = 0 };
-			// First we calculate the average center tile of all tiles of this Region
-
-			foreach (tile in _tileArray)
-			{
-				center.X += tile.X;
-				center.Y += tile.Y;
-			}
-			center.X /= ::Math.round(_tileArray.len());
-			center.Y /= ::Math.round(_tileArray.len());
-			_centerTile = ::Tactical.getTileSquare(center.X, center.Y);
-		}
 
 		local sort = function( _a, _b )
 		{
@@ -329,11 +313,11 @@
 			if (!::Tactical.isValidTileSquare(_b.X, _b.Y)) return 0;
 			local tileA = ::Tactical.getTileSquare(_a.X, _a.Y);
 			local tileB = ::Tactical.getTileSquare(_b.X, _b.Y);
-			if (tileA.getDistanceTo(_centerTile) < tileB.getDistanceTo(_centerTile))
+			if (tileA.getDistanceTo(_targetTile) < tileB.getDistanceTo(_targetTile))
 			{
 				return -1;
 			}
-			else if (tileA.getDistanceTo(_centerTile) > tileB.getDistanceTo(_centerTile))
+			else if (tileA.getDistanceTo(_targetTile) > tileB.getDistanceTo(_targetTile))
 			{
 				return 1;
 			}
