@@ -103,7 +103,7 @@
 		// We need to loop through
 		foreach (troopDef in _combatInfo.Entities)
 		{
-			local isInCombat = "Party" in troopDef ? troopDef.Party.isInCombat() : false;
+			local isInCombat = this.isTroopEntryInCombat(troopDef);
 
 			// Is this is a troop from a faction we haven't had yet, we create a new participant and sort its troops into it
 			if (lastFaction != troopDef.Faction || lastCombatState != isInCombat)
@@ -537,5 +537,11 @@
 
 			return 0;
 		}
+	}
+
+	/// @return true if _troopDef belongs to a world party that is already fighting on the world map
+	function isTroopEntryInCombat( _troopDef )
+	{
+		return ("Party" in _troopDef) && _troopDef.Party.isInCombat();
 	}
 }
