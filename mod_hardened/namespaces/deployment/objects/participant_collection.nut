@@ -21,7 +21,8 @@
 	{
 		if (_participant.getTroopDefs().len() == 0)
 		{
-			::logWarning("Hardened: registerParticipant, but no troopDef is in _participant " + _participant.Parties[0].getName());
+			local name = (_participant.Parties.len() > 0) ? _participant.Parties[0].getName() : ("Faction " + _participant.Faction);
+			::logWarning("Hardened: registerParticipant, but no troopDef is in _participant " + name);
 		}
 
 		if (_participant.IsLocationDefender)
