@@ -296,6 +296,8 @@
 				++neighborAmount;
 				avg += nextTile.Level;
 			}
+			if (neighborAmount == 0) continue;
+
 			tile.Level = avg / neighborAmount;
 		}
 	}
