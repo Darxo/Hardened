@@ -112,9 +112,9 @@
 			}
 		}
 
-		if (_entityDefs.len() > placedActors)
+		if (_entityDefs.len() > 0)
 		{
-			::logWarning("Hardened: " + (_entityDefs.len() - placedActors) + " NPCs could not be placed because there was no space");
+			::logWarning("Hardened: " + _entityDefs.len() + " NPCs could not be placed because there was no space");
 		}
 	}
 
