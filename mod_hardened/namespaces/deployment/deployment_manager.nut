@@ -232,6 +232,7 @@
 		{
 			::Hardened.Deployment.RegionManager.placeNPCsInFormation(this.ParticipantCollection.Defender.getTroopDefs(), this.RegionPlan.Default[0]);
 			this.RegionPlan.Default.remove(0);
+			this.ParticipantCollection.Defender = null; // So it doesnt count towards npcParticipantCount()
 		}
 
 		// Prepare ParticipantsInCombat
