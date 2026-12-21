@@ -11,7 +11,8 @@
 	{
 		__original(_properties);
 
-		if (this.isEnabled() && this.getContainer().getActor().isActiveEntity())
+		local actor = this.getContainer().getActor();
+		if (actor.isPlacedOnMap() && this.isEnabled() && !this.getContainer().getActor().isActiveEntity())
 		{
 			_properties.MeleeSkill += this.m.MeleeSkillModifier;
 		}
