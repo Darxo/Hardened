@@ -30,6 +30,17 @@
 
 # Changelog
 
+1.27.2
+	- Fix **En Garde** providing its **Melee Skill** during the owners turn instead
+	- Fix **Long Reach** providing its effect during the owners turn instead
+	- Fix **Rally the Troops** displaying resolve bonus for dummy player
+	- Fix nested perk tooltips sometimes displaying outdated reforged descriptions
+	- Fix player characters and guests sometimes spawning shifted from their formation or missing from the battle, when their formation slot is blocked or outside the map
+	- Fix location defenders sometimes missing from the battle, when another party of the same faction takes part
+	- Fix parties of the same faction sometimes spawning as several separate groups, when only some of them were already fighting
+	- Fix wrong or missing log warnings about participants and NPCs, which could not be placed
+	- Refactor deployment framework and fix various theoretical issues with it
+
 1.27.1
 	- Streamline perk descriptions for **Rally the Troops**, **Rotation**
 	- Improve formatting for **Fruits of Labor** perk description
