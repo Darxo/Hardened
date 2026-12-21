@@ -5,6 +5,7 @@
 	GitHubURL = "https://github.com/Darxo/Hardened",
 	Temp = {	// Used to globally store variables between function calls to implement more advanced, albeit hacky behaviors
 		RootSkillCounter = null,	// This variable will have the SkillCounter of the root skills during the execution of any skill and any delayed executions
+		EarlyPlayerCharacters = [], // Weak references to all player characters created before FirstWorldInit. Is deleted during FirstWorldInit
 	},
 	Const = {},
 	Global = {},

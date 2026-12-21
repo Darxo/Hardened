@@ -66,6 +66,12 @@
 		this.m.BaseProperties.DamageReceivedTotalMult *= ::Const.Difficulty.getPlayerDamageReceivedMult();
 
 		this.getSkills().add(::new("scripts/skills/actives/hd_retreat_skill"));
+
+		// Collect all player characters created before FirstWorldInit, so that we can refresh their perk descriptions later
+		if ("EarlyPlayerCharacters" in ::Hardened.Temp) // Is deleted during FirstWorldInit, after we refreshed the descriptions
+		{
+			::Hardened.Temp.EarlyPlayerCharacters.push(::WeakTableRef(this));
+		}
 	}
 
 	q.addXP = @(__original) { function addXP( _xp, _scale = true )

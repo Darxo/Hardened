@@ -2096,3 +2096,29 @@ foreach (description in adjustedDescriptions)
 {
 	::UPD.setDescription(description.ID, description.Key, ::Reforged.Mod.Tooltips.parseString(description.Description));
 }
+
+// Fix: some nested perk tooltips displaying outdated and broken reforged tooltips
+// The first campaign after launching the game is loaded before FirstWorldInit.
+// The perks created during that still have their raw Reforged description, because the perk replacements above haven't run yet
+// We fix that by iterating over all perks from those early player characters and refresh their static perk descriptions
+{
+	local upToDateDescriptions = {}; // Each perk is only created once
+	foreach (character in ::Hardened.Temp.EarlyPlayerCharacters)
+	{
+		if (::MSU.isNull(character)) continue;	// This character has been removed in the meantime
+
+		foreach (skill in character.getSkills().m.Skills)
+		{
+			if (!skill.isType(::Const.SkillType.Perk)) continue;
+
+			if (!(skill.ClassNameHash in upToDateDescriptions))
+			{
+				upToDateDescriptions[skill.ClassNameHash] <- ::new(::IO.scriptFilenameByHash(skill.ClassNameHash)).m.Description;
+			}
+
+			skill.m.Description = upToDateDescriptions[skill.ClassNameHash];
+			skill.setBaseValue("Description", skill.m.Description); // Otherwise MSU's hardReset would restore the old description
+		}
+	}
+	delete ::Hardened.Temp.EarlyPlayerCharacters;
+}
