@@ -114,10 +114,12 @@
 	3. When only one option is available, we execute it during start(), so that all its changes (which would be applied anyways) are triggered earlier
 		- However here we must ignore a handful of function calls, which mess up the contract screen, when called too early
 	Goal (Option 3):
-	- All screens with a specific ID ("Success*") and only 1 option will be hooked in a complicated way so that
+	- All screens with an ID from ScreensToPostpone and only 1 option will be hooked (see HD_hookPreponedScreen) so that
 		- The getResult of their only option is called during the start() function of that screen
-		- During that preponed call, a handful of destructive calls are mocked so they dont execute, but we save their parameter list
-		- When the option is pressed, we execute all of those destructive calls, which we witnessed happening
+		- During that preponed call, every function from HD_PreponedFunctions is mocked so it doesnt execute. Instead we record each call (target, name and arguments) in the order it happened
+		- The recorded calls and the return value are stored on the shown screen
+		- When the option is pressed, we replay all recorded calls in their original order and return the stored result
+		- If the early call never happened (e.g. during deserialization), pressing the option behaves exactly like vanilla
 	Note:
 	- Initiatilly we didn't check for the "Success*", but there are just too many events with just one option and the weirdest function calls, that we can't catch or where debugging is very annoying.
 		- For example the Bandit Camp twitch with the Robber Baron likes to bug out
@@ -128,6 +130,18 @@
 		"CounterOffer",		// Only used for Return Item Contract in vanilla
 		"Success",
 		"Negotiation.Fail",
+	];
+
+	// Vanilla functions which screw with our preponing action, when called too early. They are mocked during the early getResult and replayed when the option is pressed
+	// Name: name of the function we want to mock and not execute early
+	// getTarget: returns the object containing that function. It is called anew every time, because stored references go stale (e.g. after loading another save)
+	//		We return a strongref to the Contracts object, as the weakref ::World.Contracts sometimes became null during the mockFunction calls
+	q.m.HD_PreponedFunctions <- [
+		{ Name = "finishActiveContract", getTarget = @( _contract ) ::World.State.m.Contracts },
+		{ Name = "removeContract",       getTarget = @( _contract ) ::World.State.m.Contracts },
+		{ Name = "startScriptedCombat",  getTarget = @( _contract ) ::World.State.m.Contracts },
+		{ Name = "showActiveContract",   getTarget = @( _contract ) ::World.State.m.Contracts },
+		{ Name = "setScreen",            getTarget = @( _contract ) _contract },
 	];
 
 	q.createScreens = @(__original) function()
@@ -154,96 +168,73 @@
 
 			screen.HD_screen_hooked <- true;	// Otherwise we accidentally hook negotiation and intro contract screens multiple times
 
-			local returnValue = null;
-
-			// The regular getResult function barely does anything anymore. Most of its functions were already executed during start
-			local oldOption = screen.Options[0].getResult;
-			screen.Options[0].getResult = function()
-			{
-				if (::MSU.Serialization.IsLoading) return oldOption.acall([this]);
-
-				return returnValue;
-			}
-
-			// Dummy function that is only meant to be hooked by our preponeFunction
-			screen.earlyGetResult <- function()
-			{
-				return oldOption();
-			}
-
-			local oldStart = "start" in screen ? screen.start : function() {};
-			screen.start <- function()
-			{
-				oldStart();
-
-				// While the game is still deserializing, we skip the early execution of the getResult function, because at this time its execution is unstable
-				// For example `this.Contract.getActiveState()` might not have a value yet and still returns `null`
-				if (::MSU.Serialization.IsLoading) return;
-
-				returnValue = this.earlyGetResult();
-			}
-
-			// These are vanilla functions which all screw with our preponing action, so we need to mock them during that
-			// We need to pass a strongref to the Contracts object as the weakref sometimes become null during the mockFunction calls. No idea why that is happening though
-			this.preponeFunction(screen, ::World.State.m.Contracts, "finishActiveContract");
-			this.preponeFunction(screen, ::World.State.m.Contracts, "removeContract");
-			this.preponeFunction(screen, ::World.State.m.Contracts, "startScriptedCombat");
-			this.preponeFunction(screen, null, "setScreen");
-			this.preponeFunction(screen, ::World.State.m.Contracts, "showActiveContract");
+			this.HD_hookPreponedScreen(screen);
 		}
 	}
 
 // New Functions
-	// Mock _functionName from _table, during the new earlyGetResult function of _screen so it does nothing there, and then execute it in getResult of _screen, if it was triggered during start
-	/// @param _screen the contrat screen, we want to hook
-	/// @param _table reference to the table in which the function resides, which we want to mock. If Null, it will be dynamically replaced with this.Contract during mocking
-	/// @param _functionName name of the function we want to mock and not execute early
-	q.preponeFunction <- function( _screen, _table, _functionName )
+	// Create a mock behavior for mockFunction, which does not execute the mocked function, but records each call to it in _calls instead
+	/// @param _calls array, into which every intercepted call is pushed as a table { Target, Name, Args }
+	/// @param _target the object containing the mocked function. It is used as the execution context, when the call is replayed later
+	/// @param _name name of the mocked function
+	/// @return function which can be passed as _mockedBehavior to ::Hardened.mockFunction
+	q.HD_createCallRecorder <- function( _calls, _target, _name )
 	{
-		local preponedArguments = null;
+		return function( ... ) {
+			_calls.push({ Target = _target, Name = _name, Args = vargv });
+			return { value = null };	// no 'done': keep recording every call until cleanup
+		};
+	}
 
-		local oldGetResult = _screen.Options[0].getResult;
-		_screen.Options[0].getResult = function()
+	// Hook _screen so that the getResult of its only option is executed early during start(), while every function from HD_PreponedFunctions is mocked and its calls are recorded
+	// Pressing the option then replays those calls in their original order and returns the stored result. If the early call was skipped (e.g. during deserialization), it behaves like vanilla
+	/// @param _screen the contract screen we want to hook. It must have exactly one option
+	q.HD_hookPreponedScreen <- function( _screen )
+	{
+		local originalGetResult = _screen.Options[0].getResult;
+
+		local oldStart = "start" in _screen ? _screen.start : function() {};
+		_screen.start <- function()
 		{
-			local ret = oldGetResult();
-			if (::MSU.Serialization.IsLoading) return ret;
+			oldStart();
+			if (::MSU.Serialization.IsLoading) return;
 
-			if (preponedArguments != null)
+			local contract = this.Contract;
+			local calls = [];
+			local mocks = [];
+			foreach (entry in contract.m.HD_PreponedFunctions)
 			{
-				// We need to use acall, because every function may have different amount of arguments
-				// Because we use acall, we need to insert the execution context of the call, but that will always be equal to the table the function is in
-				if (_table == null)
-				{
-					preponedArguments.insert(0, this.Contract);
-					this.Contract[_functionName].acall(preponedArguments);
-				}
-				else
-				{
-					preponedArguments.insert(0, _table);
-					_table[_functionName].acall(preponedArguments);
-				}
+				local target = entry.getTarget(contract);
+				mocks.push(::Hardened.mockFunction(target, entry.Name, contract.HD_createCallRecorder(calls, target, entry.Name)));
 			}
 
-			return ret;
+			local result = originalGetResult();
+
+			foreach (mock in mocks) mock.cleanup();
+
+			// Stored on the shown screen (a clone), so nothing leaks to the next screen or contract
+			this.HD_Prepone <- { Result = result, Calls = calls };
 		}
 
-		// We hook the earlyGetResult to intercept the _functionName call and capture all of its arguments, so that we can use those for the actual getResult call later on
-		local oldEarlyGetResult = _screen.earlyGetResult;
-		_screen.earlyGetResult = function()
+		_screen.Options[0].getResult = function()
 		{
-			preponedArguments = null;
+			local activeScreen = this.Contract.getActiveScreen();
+			if (::MSU.Serialization.IsLoading || activeScreen == null || !("HD_Prepone" in activeScreen))
+			{
+				return originalGetResult();		// the early run never happened: behave like vanilla
+			}
 
-			// We mock '_functionName'. If we really interecepted such a call, we then will actually call it during getResult with the interceptet arguments
-			local mockObject = ::Hardened.mockFunction(_table == null ? this.Contract : _table, _functionName, function( ... ) {
-				preponedArguments = vargv;
-				return { done = true, value = null };
-			});
+			local prepone = activeScreen.HD_Prepone;
+			delete activeScreen.HD_Prepone;		// use it exactly once
 
-			local ret = oldEarlyGetResult();
+			foreach (call in prepone.Calls)		// same order as originally called
+			{
+				local args = [call.Target];
+				args.extend(call.Args);
+				call.Target[call.Name].acall(args);
+			}
 
-			mockObject.cleanup();
-
-			return ret;
+			return prepone.Result;
 		}
 	}
 
