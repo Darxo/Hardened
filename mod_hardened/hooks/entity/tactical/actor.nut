@@ -196,6 +196,9 @@
 
 	q.killSilently = @(__original) function()
 	{
+		// Many global objects dont exist here, like FactionManager, so we return early
+		if (::Tactical.State.isScenarioMode()) return __original()
+
 		// Anyone who is killed silently, will also cause a Relationship hit for the player. That mainly relates to Donkeys
 		local faction = ::World.FactionManager.getFaction(this.getFaction());
 		if (faction != null)
