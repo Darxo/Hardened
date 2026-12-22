@@ -190,6 +190,12 @@
 
 	q.saveCampaign = @(__original) function( _campaignFileName, _campaignLabel = null )
 	{
+		if (::Hardened.Debug.ActiveMocks.len() > 0)
+		{
+			::logWarning("Hardened: Saving while some mock are still active...");
+			::Hardened.Debug.printActiveMocks();
+		}
+
 		if (!::MSU.isNull(this.m.HD_WaypointReference)) this.m.HD_WaypointReference.die();
 
 		// Remove the brush refresher entity to remain compatible with Reforged as it serves no purpose in base Reforged

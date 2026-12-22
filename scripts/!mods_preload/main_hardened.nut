@@ -8,6 +8,7 @@
 		EarlyPlayerCharacters = [], // Weak references to all player characters created before FirstWorldInit. Is deleted during FirstWorldInit
 	},
 	Const = {},
+	Debug = {},
 	Global = {},
 	Comp = {},
 	Private = {
@@ -287,6 +288,14 @@
 
 	local oldFunction = functionDefinitionOwner[_functionName];		// Store the original function
 
+	// Register this mock, so that never-cleaned-up mocks can be detected
+	local mockID = ++::Hardened.Debug.MockIDCounter;
+	::Hardened.Debug.ActiveMocks[mockID] <- {
+		FunctionName = _functionName,
+		Context = context,
+		CreationTime = ::Time.getRealTimeF(),
+	};
+
 	// Mocking
 	local hasCleanupHappened = false;
 	local cleanupMockedFunction = function()
@@ -295,6 +304,7 @@
 		{
 			hasCleanupHappened = true;
 			functionDefinitionOwner[_functionName] <- oldFunction;		// Restore the original function
+			delete ::Hardened.Debug.ActiveMocks[mockID];
 		}
 	}
 
