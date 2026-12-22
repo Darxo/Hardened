@@ -1,6 +1,6 @@
 ::Hardened.HooksMod.hook("scripts/skills/skill", function(q) {
 	// Private
-	q.m.HD_PreviousRandomResult <- 0;	// We save the previous damage roll here, so we can make sure that armor and hitpoint rolls are exactly the same
+	q.m.HD_PreviousRandomResult <- null;	// We save the previous damage roll here, so we can make sure that armor and hitpoint rolls are exactly the same
 
 	q.use = @(__original) function( _targetTile, _forFree = false )
 	{
@@ -150,6 +150,12 @@
 	 q.MV_getDamageArmor = @(__original) function( _properties, _targetEntity = null )
 	 {
 		 local damageArmorResult = this.m.HD_PreviousRandomResult;
+		 this.m.HD_PreviousRandomResult = null;	// Each recorded hitpoint roll is only used once
+		 if (damageArmorResult == null)	// No hitpoint roll was recorded (e.g. this function is called on its own), so we roll normally
+		 {
+			 ::logWarning("Hardened: MV_getDamageArmor on " + this.getID() + " - no hitpoint roll recorded (called alone, wrong order, or rand mismatch)");
+			 return __original(_properties, _targetEntity);
+		 }
 
 		 local mockObjectRand;
 		 mockObjectRand = ::Hardened.mockFunction(::Math, "rand", function(...) {
@@ -161,7 +167,6 @@
 
 		 local ret = __original(_properties, _targetEntity);
 
-		 this.m.HD_PreviousRandomResult = 0;	// Setting this to null can cause battle crashes in rare compatibility cases. Setting it to 0 is less intrusive and should still cause bug-reports
 		 mockObjectRand.cleanup();
 
 		 return ret;
