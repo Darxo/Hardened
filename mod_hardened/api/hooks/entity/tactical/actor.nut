@@ -766,7 +766,7 @@
 		local oldLog = combatLog.log;
 		combatLog.log = function( _text )
 		{
-			if (_text.find("" + _hitpointsToRecover) != null)
+			if (_text.find(" heals for " + _hitpointsToRecover + " points") != null)	// The format used by every vanilla hitpoint recovery log
 			{
 				// do nothing - The very next time, that Vanilla wants to print a combat log containing _hitpointsToRecover, we prevent that
 			}
