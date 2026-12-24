@@ -49,7 +49,9 @@ Goal:
 		if (!_player.getFlags().has(this.FlagString)) return false;
 
 		local deserializedString = _player.getFlags().get(this.FlagString);
-		foreach (perkString in split(deserializedString, this.SerializeSeparatorMajor))
+		local perkStrings = split(deserializedString, this.SerializeSeparatorMajor);
+		perkStrings.reverse();	// A position is only right once the perks removed after it are back
+		foreach (perkString in perkStrings)
 		{
 			this.deserializePerk(_player, perkString);
 		}
