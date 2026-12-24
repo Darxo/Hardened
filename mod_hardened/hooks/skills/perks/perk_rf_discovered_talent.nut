@@ -45,7 +45,7 @@
 		}
 
 		local newPerkGroupID = fightingStylePgc.getRandomGroup(excludePerkGroups);
-		if (newPerkGroupID != "DynamicPerks_NoPerkGroup")
+		if (newPerkGroupID != null)	// null if the perk tree already has every fighting style
 		{
 			perkTree.addPerkGroup(newPerkGroupID);
 		}
