@@ -1,0 +1,27 @@
+.HD-scroll-glow
+{
+	display: none;
+	position: absolute;
+	left: 0;
+	right: 20px;	/* Width of the vanilla scrollbar */
+	max-height: 25%;	/* The height is set via js, depending on the mod setting */
+	z-index: 10001;	/* Above the list content, below the scrollbar */
+	pointer-events: none;	/* Entries below the glow must stay clickable */
+}
+
+.HD-scroll-glow.is-active
+{
+	display: block;
+}
+
+.HD-scroll-glow.is-top
+{
+	top: 0;
+	background-image: linear-gradient(to bottom, rgba(255, 215, 140, 0.35), rgba(255, 215, 140, 0));
+}
+
+.HD-scroll-glow.is-bottom
+{
+	bottom: 0;
+	background-image: linear-gradient(to top, rgba(255, 215, 140, 0.35), rgba(255, 215, 140, 0));
+}

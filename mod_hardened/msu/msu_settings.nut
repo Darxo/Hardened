@@ -215,5 +215,7 @@
 	qolMiscPage.addBooleanSetting("AutosaveAfterCombat", false, "Autosave after Combat", "Trigger an autosave after every combat, as if you were playing Ironman mode.");
 
 	qolMiscPage.addDivider("MiscDivider1");
+
+	qolMiscPage.addRangeSetting("ScrollGlowSize", 1.0, 0, 2.0, 0.1, "Scroll Glow Size", "Scrollable lists display a glow at their top or bottom edge, while there is more content to scroll to in that direction. This controls how big that glow is. A value of 0 turns off this feature.");
 }
 
