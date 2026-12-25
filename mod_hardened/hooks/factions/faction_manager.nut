@@ -28,6 +28,7 @@
 
 		// Spawn additional bandit locations if the initial Simulation couldn't produce enough
 		local numberOfCamps = expectedBanditLocations - dummyAction.m.Faction.getSettlements().len();
+		if (numberOfCamps == 0) return;
 
 		local campsCreated = 0;
 		local currentCycle = 1;
