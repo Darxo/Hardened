@@ -9,6 +9,7 @@
 	{
 		__original();
 
+		this.m.Description = ::Reforged.Mod.Tooltips.parseString("Try to charm a character, forcing him to turn on his allies and obey you instead.");
 		this.m.ActionPointCost = 7;		// Vanilla: 5
 		// We turn off attack flag to make this skill produce a combat log on-use
 		this.m.IsAttack = false;
