@@ -155,11 +155,12 @@ this.hd_rumor <- {
 			return "mercenaries";
 		}
 
-		switch (_party.getName())
+		switch (_party.m.Name)	// Not getName(), because that one may be translated
 		{
 			case "Citizens":
+				return "citizens";
 			case "Peasants":
-				return _party.getName().tolower();
+				return "peasants";
 			case "Trading Caravan":
 				return "traders";
 			case "Supply Caravan":
@@ -167,7 +168,7 @@ this.hd_rumor <- {
 		}
 
 		local factionInstance = ::World.FactionManager.getFaction(_party.getFaction());
-		switch (factionInstance.getName())
+		switch (factionInstance.m.Name)
 		{
 			case "Enemy":
 				return "beasts";
@@ -178,12 +179,14 @@ this.hd_rumor <- {
 			case "Desert Raiders":
 				return "nomads";
 			case "Necromancers":
+			case "Undead":
 				return "undead";
 			case "Barbarians":
+				return "barbarians";
 			case "Orcs":
+				return "orcs";
 			case "Goblins":
-			case "Undead":
-				return factionInstance.getName().tolower();
+				return "goblins";
 		}
 
 		local factionInstance = ::World.FactionManager.getFaction(_party.getFaction());
@@ -197,6 +200,14 @@ this.hd_rumor <- {
 
 		::logWarning("Hardened: " + _party.getName() + " could not provide an alias. Falling back to 'unknown figures'");
 		return "unknown figures";	// Default for any world party not accounted for otherwise
+	}
+
+	// @return lower case numeral for the size of _party, that can be put directly in front of its alias
+	function getIndirectNumeral( _party )
+	{
+		local entry = ::Hardened.Numerals.getNumeralEntryByAmount(_party.getTroops().len());
+		if (::Hardened.Numerals.isPartyRange()) return entry.Range;
+		return (entry.Name + entry.Suffix).tolower();
 	}
 
 	function getSettlementTypeAsString( _settlement )

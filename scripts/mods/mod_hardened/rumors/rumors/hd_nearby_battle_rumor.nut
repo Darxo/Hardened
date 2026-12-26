@@ -50,7 +50,7 @@ this.hd_nearby_battle_rumor <- this.inherit("scripts/mods/mod_hardened/rumors/hd
 		]);
 		_vars.push([
 			"first_indirect_numeral",
-			::Hardened.Numerals.getNumeralString(chosenPair[0].getTroops().len(), true).tolower(),
+			this.getIndirectNumeral(chosenPair[0]),
 		]);
 
 		_vars.push([
@@ -59,7 +59,7 @@ this.hd_nearby_battle_rumor <- this.inherit("scripts/mods/mod_hardened/rumors/hd
 		]);
 		_vars.push([
 			"second_indirect_numeral",
-			::Hardened.Numerals.getNumeralString(chosenPair[1].getTroops().len(), true).tolower(),
+			this.getIndirectNumeral(chosenPair[1]),
 		]);
 
 		local strongerCombatant = chosenPair[0].getStrength() > chosenPair[1].getStrength() ? chosenPair[0] : chosenPair[1];

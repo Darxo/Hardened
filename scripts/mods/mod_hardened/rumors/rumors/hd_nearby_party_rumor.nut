@@ -45,7 +45,7 @@ this.hd_nearby_party_rumor <- this.inherit("scripts/mods/mod_hardened/rumors/hd_
 		_vars.extend([
 			[
 				"indirect_numeral",
-				::Hardened.Numerals.getNumeralString(this.m.ChosenParty.getTroops().len(), true).tolower(),
+				this.getIndirectNumeral(this.m.ChosenParty),
 			],
 			[
 				"order_string",		// "They have been seen ..."
