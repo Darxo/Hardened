@@ -522,7 +522,7 @@
 		{
 			Cost = 100,
 			Strength = 100,
-			Variant = 1,		// Reforged: 1
+			Variant = 10,		// Reforged: 5
 		},
 		{
 			XP = 1000 * ::Hardened.Global.FactionExperience.Skeletons,
