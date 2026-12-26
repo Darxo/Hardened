@@ -24,11 +24,8 @@
 		if (::Hardened.Temp.PlayerRelationReason != null) _reason = ::Hardened.Temp.PlayerRelationReason;
 		if (_reason == "") return;
 
-		// Feat: Display the relation change in brackets behind the reason
-		_reason +=  format(" (%s)", ::MSU.Text.colorizeValue(_r, {AddSign = true}));
-
 		// This rest is an mostly copy of the vanilla logic
-		if (this.m.PlayerRelationChanges.len() >= 1 && this.m.PlayerRelationChanges[0].Text == _reason)
+		if (this.m.PlayerRelationChanges.len() >= 1 && this.m.PlayerRelationChanges[0].Text == _reason && this.m.PlayerRelationChanges[0].Change == _r)
 		{
 			this.m.PlayerRelationChanges[0].Time = ::Time.getVirtualTimeF();
 			// Feat: Combine subsequent duplicate entries into
@@ -45,6 +42,7 @@
 				Positive = _r >= 0 ? true : false,
 				Text = _reason,
 				Time = ::Time.getVirtualTimeF(),
+				Change = _r,	// Feat: This is displayed in brackets behind the reason
 				Combined = 1,	// When multiple entries are Combined into one, this number will showcase that
 			});
 		}
@@ -105,15 +103,13 @@
 
 	q.onSerialize = @(__original) function( _out )
 	{
-		// We serialize the information from the new Combined field, by adding it to the Text directly
+		// Vanilla only serializes Positive, Text and Time, so we save our additional fields Change and Combined in a flag
+		local info = "";
 		foreach (relationChange in this.m.PlayerRelationChanges)
 		{
-			if (relationChange.Combined > 1)
-			{
-				relationChange.Text += " (x" + relationChange.Combined + ")";
-				relationChange.Combined = 1;
-			}
+			info += relationChange.Change + "," + relationChange.Combined + ";";
 		}
+		this.m.Flags.set("HD_RelationChangeInfo", info);
 
 		__original(_out);
 	}
@@ -122,10 +118,17 @@
 	{
 		__original(_in);
 
-		// We artificially add the Combined field, after deserilizing, to make sure it's always present
-		foreach (relationChange in this.m.PlayerRelationChanges)
+		// We add our additional fields after deserializing, to make sure they are always present
+		local entries = this.m.Flags.has("HD_RelationChangeInfo") ? split(this.m.Flags.get("HD_RelationChangeInfo"), ";") : [];
+		foreach (index, relationChange in this.m.PlayerRelationChanges)
 		{
+			relationChange.Change <- 0.0;	// Savegames from before this flag existed already contain the value in their Text
 			relationChange.Combined <- 1;
+			if (index >= entries.len()) continue;
+
+			local values = split(entries[index], ",");
+			relationChange.Change = values[0].tofloat();
+			relationChange.Combined = values[1].tointeger();
 		}
 	}
 

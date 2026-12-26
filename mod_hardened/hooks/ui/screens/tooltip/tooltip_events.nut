@@ -296,7 +296,8 @@
 				local changes = ::World.FactionManager.getFaction(_entityId).getPlayerRelationChanges();
 				foreach (change in changes)
 				{
-					local changeText = change.Text;
+					local changeText = ::Hardened.util.translate(change.Text);
+					if (change.Change != 0.0) changeText += format(" (%s)", ::MSU.Text.colorizeValue(change.Change, {AddSign = true}));
 					if (change.Combined > 1) changeText += " (x" + change.Combined + ")";	// We add the number of combined entries dynamically
 
 					ret.push({
