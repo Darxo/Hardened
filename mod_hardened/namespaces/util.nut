@@ -1,6 +1,12 @@
 // Namespace for generic global utility functions
 ::Hardened.util <- {};
 
+// Translate _text, if Rosetta is present. Only needed for texts, which Rosetta can't intercept on its own
+::Hardened.util.translate <- function( _text )
+{
+	return ("Rosetta" in ::getroottable()) ? ::Rosetta._(_text) : _text;
+}
+
 // If the offhand item worn by _entity is equal to any of the IDs inside _existingShieldIDArray, then it is unEquipped and instead _newShieldPath is added
 // If _existingShieldIDArray is not given/null, the ID check is ignored and the offhand is always replaced
 /// @param _entity the entity, whose equipment we are replacing
