@@ -70,7 +70,8 @@
 				local nameWithNumeral = this.getName();
 				if (this.getTroops().len() != 0)	// A location with 0 troops after getTooltip is called, is probably a special location, so the default name should show
 				{
-					nameWithNumeral += " (" + ::Hardened.Numerals.getNumeralString(this.getTroops().len(), true) + ")";
+					local numeral = ::Hardened.Numerals.getNumeralString(this.getTroops().len(), true);
+					nameWithNumeral += " (" + ::Hardened.util.translate(numeral) + ")";
 				}
 				this.getLabel("name").Text = nameWithNumeral;
 			}

@@ -11,7 +11,8 @@
 		if (this.m.Troops.len() == 0) return;
 		if (!this.m.IsShowingStrength) return;
 
-		this.getLabel("name").Text = this.getName() + " (" + ::Hardened.Numerals.getNumeralString(this.m.Troops.len(), true) + ")";
+		local numeral = ::Hardened.Numerals.getNumeralString(this.m.Troops.len(), true);
+		this.getLabel("name").Text = this.getName() + " (" + ::Hardened.util.translate(numeral) + ")";
 	}
 
 	q.updatePlayerRelation = @(__original) function()
