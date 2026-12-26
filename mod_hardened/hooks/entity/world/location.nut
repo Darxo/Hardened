@@ -154,6 +154,14 @@
 		this.m.RoamerSpawnList = _spawnlist;
 	}}.setDefenderSpawnList;
 
+// Reforged Functions
+	// Overwrite, because we disable the Reforged feature of scouting hidden garrisons by camping near them
+	// This stops any scouting progress, removes the tooltip entries and the progress bar on the world map
+	q.RF_isScoutable = @() { function RF_isScoutable()
+	{
+		return false;
+	}}.RF_isScoutable;
+
 // New Functions
 	// Determines, whether there is another party in CombatPlayerDistance range, which is hostile to the player
 	q.hasCloseByHostileParty <- function()

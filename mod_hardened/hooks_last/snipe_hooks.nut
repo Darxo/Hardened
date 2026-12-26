@@ -51,3 +51,9 @@
 	// Revert Reforged tooltip about double grip being activated
 	::Hardened.snipeHook("scripts/items/shields/buckler_shield", "mod_reforged");
 }
+
+// Retinue
+{
+	// Completely Revert Reforged Lookout addition (faster scouting of hidden garrisons), because we disable that feature
+	::Hardened.snipeHook("scripts/retinue/followers/lookout_follower", "mod_reforged");
+}

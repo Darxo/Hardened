@@ -4,8 +4,9 @@
 	q.showCombatDialog = @() function( _isPlayerInitiated = true, _isCombatantsVisible = true, _allowFormationPicking = true, _properties = null, _pos = null )
 	{
 	// Gather General Information
-		// Reforged makes locations lie about isShowingDefenders and getTroops while this is set to fix the same multi-location bug that we inherently fix
-		// So we disable the Reforged bugfix
+		// Reforged makes locations lie about isShowingDefenders and getTroops while this is set, in order to show scouted troops in this dialog
+		// We disable that, because we don't use their scouting feature and it only works with the vanilla implementation of this function
+
 		this.m.RF_CombatDialogScouting = null;
 
 		if (_pos == null) _pos = this.m.Player.getPos();
