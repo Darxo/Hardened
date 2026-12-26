@@ -30,6 +30,29 @@
 
 # Changelog
 
+1.28.0
+	- Make Hardened compatible with Reforged 0.10.0
+	- Disable Reforged feature of scouting hidden garrisons by camping near them. This includes the scouting bonus from **Lookout**
+	- Revert **Charm** and **Beckon** rework, made by Reforged. **Charm** still has a Range of 8 tiles and **Hexen** do not gain **Beckon**
+	- Revert changes to **Buckler** and **Named Buckler**, made by Reforged
+	- **Executioner** Background no longer unlocks the **Executioner** perk for free. That perk is still guaranteed to appear in the perk tree
+	- Completely rework **Fencer**: Requires a One-Handed Sword or a Fencing Sword. Unlock **Perforate**. **Lunge** costs -1 Action Point. Weapons lose 50% less condition
+	- **Perforate** now costs 5 AP (down from 6) and has 0% additional Hitchance (up from -10%)
+	- Vanilla **Estoc** now has 6 Reach (up from 5)
+	- **Noble Fencer** no longer spawn with **Estoc**
+	- Add configurable glow to the top or bottom edge of scrollbars, while there is still something to scroll at there
+	- Remove zone of control calculations from tile tooltips while previewing movement, in favor of the new hitchance overlay from Reforged
+	- Fix some outdated information in readme.md
+	- Fix **Discovered Talent** crashing when the perk tree already has every fighting style
+	- Fix perks in a row swapping places after loading a save
+	- Fix errors in **Sanguine Curse** when its caster is dead. The effect is now removed as soon as its caster dies
+	- Fix error when **Cultist** enemies spawn with a cleaver
+	- Fix several rare errors with contract screens, which apply their outcome early
+	- Fix rare crash when a character is killed silently during Tactical Scenarios
+	- Fix rare case of armor damage being 0 or using an outdated damage roll
+	- Fix rare case of unrelated combat logs being hidden after a hitpoint recovery
+	- Fix various possible small issues
+
 1.27.2
 	- Fix **En Garde** providing its **Melee Skill** during the owners turn instead
 	- Fix **Long Reach** providing its effect during the owners turn instead

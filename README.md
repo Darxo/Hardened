@@ -74,6 +74,7 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 
 - Double Grip no longer provides unique effects for each weapon type
 - Double Grip now always grants 20% more damage and 20% reduced fatigue cost of non-attack skills
+- **Buckler** no longer allow **Double Grip** while engaged in melee with at most one opponent
 
 ### Crowded
 
@@ -100,14 +101,14 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 
 - Throwing Weapons now have a minimum attack range of 1, just like all other ranged attacks
 - Throwing regular **Throwing Weapons** now costs 15 Fatigue (up from 10 for Axes, 14 for Javelins and 12 for Bolas), just like in Vanilla
-- Throwing **Heavy Throwing Weapons** now costs 5 Action Points (up from 4) and 18 Fatigue (up from 15)
+- Throwing **Heavy Throwing Weapons** now costs 5 Action Points (up from 4) and 18 Fatigue (up from 11 for Axes and 15 for Javelins)
 - Throwing **Crude Javelins** now costs 5 Action Points (up from 4)
 - **Heavy Javelins** now deal 40-50 Damage (up from 35-50), have 85% Armor Damage (up from 80%), have +0% Hitchance (up from -5%), 4 Maximum Ammo (down from 5), 0 Weight (down from 8), 3 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 500 Crowns (up from 300)
-- **Heavy Throwing Axes** now deal 45-60 Damage (up from 30-50), have 120% Armor Damage (up from 115%), have -10% Hitchance (down from -5%), +10% Headshot Chance (up from +5%), 0 Weight (down from 8), 3 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 600 Crowns (up from 300)
-- **Bolas** now deal 25-40 Damage (up from 20-35), have 0 Weight (down from 3), 1.5 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 300 Crowns (up from 150). They now deal 100% Blunt Damage (instead of 50% blunt and 50% piercing)
+- **Heavy Throwing Axes** now deal 45-60 Damage (up from 30-50), have 120% Armor Damage (up from 115%), have -10% Hitchance (down from -5%), +10% Headshot Chance (up from +5%), 0 Weight (down from 6), 3 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 600 Crowns (up from 300)
+- **Bolas** now deal 25-40 Damage (up from 20-35), have 0 Weight (down from 3), 1.5 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 300 Crowns (up from 200). They now deal 100% Blunt Damage (instead of 50% blunt and 50% piercing)
 - **Crude Javelins** now deal 35-45 Damage (up from 30-40), have 0 Weight (down from 8), 3 Weight per Ammo and 1 Ammo Cost (down from 3)
 - **Javelins** now deal 35-45 Damage (up from 30-45), deal 70% Armor Damage (down from 75%), have 0 Weight (down from 6), 2 Weight per Ammo, 2 Ammo Cost (down from 3) and costs 350 Crown (up from 200)
-- **Throwing Axes** now deal 35-50 Damage (up from 30-50), have -10% Hitchance (down from +0%), +10% Headshot Chance (up from +5%), 0 Weight (down from 4), 2 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 400 Crowns (up from 200)
+- **Throwing Axes** now deal 35-50 Damage (up from 25-40), have -10% Hitchance (down from +0%), +10% Headshot Chance (up from +5%), 0 Weight (down from 4), 2 Weight per Ammo, 2 Ammo Cost (down from 3) and cost 400 Crowns (up from 200)
 
 ### Bows, Crossbows & Firearms Rework
 
@@ -213,10 +214,10 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Ancestral Summons** (from **Barrowkin Seer**) now grants the summoned unit **Unworthy** and **Worthless**
 - **Arrow to the Knee** can now also be used on undead, that can receive leg injuries. It now has -5% Hitchance per tile (down from -4%)
 - **Bearded Blade** (granted by **Axe Mastery**) is completely reworked. It now costs 4 Action Points and 25 Fatigue and it is an attack, that deals no damage and will disarm your opponent for 1 turn on a hit
-- **Blitzkrieg** is completely reworked for the player: Each character can only use it once per battle. It now costs 9 AP (up from 7) and 50 Fatigue (up from 30). It now targets a tile (range of 4) and affects all tiles within 1 tile of that target. It grants all allies of your faction on those tiles **Adrenaline** until the start of their turn in the next round. NPCs still use the Reforged version of **Blitzkrieg**, which now also costs 9 AP (up from 7) and 50 Fatigue (up from 50)
+- **Blitzkrieg** is completely reworked for the player: Each character can only use it once per battle. It now costs 9 AP (up from 7) and 50 Fatigue (up from 30). It now targets a tile (range of 4) and affects all tiles within 1 tile of that target. It grants all allies of your faction on those tiles **Adrenaline** until the start of their turn in the next round. NPCs still use the Reforged version of **Blitzkrieg**, which now also costs 9 AP (up from 7) and 50 Fatigue (up from 30)
 - **Break Free** and **Break Free Ally** now cost 3 Action Points (down from 4). They now have -20% base chance to succeed (down from 0%). They now gain +30% chance to succeed on a failed attempt (up from +10%)
 - **Castigate** (from **Censer of the Diviner**) now hits 4 tiles (up from 3). It can now target empty tiles
-- **Charm** (from **Hexen**) is completely reworked. It costs 7 Action Points (up from 5). It now triggers 3 Mental Attacks (up from 2) with an additional difficulty of 20 (down from 35) and charms the target, if any has succeeded (instead of all of them). The charm duration is now equal to the amount of successful Mental Attacks (instead of always 2). A charmed character is now also stunned for 1 turn
+- **Charm** (from **Hexen**) is completely reworked. It costs 7 Action Points (up from 5) and has a Range of 8 tiles (up from 1). It now triggers 3 Mental Attacks (up from 2) with an additional difficulty of 20 (down from 35) and charms the target, if any has succeeded (instead of all of them). The charm duration is now equal to the amount of successful Mental Attacks (instead of always 2). A charmed character is now also stunned for 1 turn
 - **Chilled Effect** is completely reworked. It is now stackable and lasts 2 turns by default. It now causes 10% less Damage dealt per turn and -1 Action Points per turn
 - **Chop** now has a 50% chance to decapitate (up from 25%)
 - **Cover Ally** (granted by **Shield Expert**) is completely reworked. It costs 4 Action Points and 20 Fatigue and can be used on adjacent allies. It grants the target defenses equal to the base defenses of the users equipped shield and it causes the user to lose an equal amount of defenses. It lasts until the start of the users next turn or until the user gets stunned, flees or moves away from the target
@@ -241,7 +242,7 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Hold Steady Effect** (granted by **Hold Steady**) no longer grants +10 Melee Defense or +10 Ranged Defense. It now grants the **Entrenched** perk
 - **Insect Swarm** now disables the targets Zone of Control during its effect. It no longer reduces the Initiative. It now reduces the combat stats by 30% (down from 50%). It now costs 3 Action Points (down from 6) and has a maximum range of 4 tiles (down from 7)
 - The lightning strikes, triggered by **Lightbringer** are reworked the following way: They now deal 10-15 (down from 15-20) Non-Attack (previously Attack) Burning damage (previously undefined damage) to the head (previously to the body)
-- **Lunge** now has -10% additional Hitchance (up from -20%). Its damage scaling from Initiative has been reworked: It now deals 1% less damage per Initiative below 100 and it deals 1% more damage per Initiative above 100 (up to a maximum of 75% more). It is no longer affected by **Crowded**
+- **Lunge** now has also -10% additional Hitchance for NPCs (down from 0%). Its damage scaling from Initiative has been reworked: It now deals 1% less damage per Initiative below 100 and it deals 1% more damage per Initiative above 100 (up to a maximum of 75% more). It is no longer affected by **Crowded**
 - **Net Effect** (caused by **Throw Net**) no longer affects the Initiative of the target. It now applies 50% less Melee Defense (up from 25%) and 50% less Ranged Defense (up from 45%)
 - **Net Pull** now costs 30 Fatigue (up from 25)
 - **Night Effect** now causes -3 Vision (down from -2)
@@ -249,6 +250,7 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Onslaught Effect** (granted by **Onslaught**) no longer grants one use of **Line Breaker** skill, +10 Melee Skill or +20 Initiative. It now grants the
 **Pathfinder**, **Vigorous Assault** and **Elusive** perks
 - **Passing Step** (granted by **Tempo**) can now be used no matter the damage type of the attack or whether you have something in your offhand. It now has 0 additional fatigue cost (down from 2)
+- **Perforate** (granted by **Fencer**) now costs 5 Action Points (down from 6) and has 0% additional Hitchance (up from -10%)
 - **Pound** no longer has +10% Armor Penetration on a hit to the head or 30% chance to stun on a hit
 - **Puncture** now requires the target to be surrounded by at least 2 enemies. It is now affected by **Double Grip** but deals 15% less damage at all times
 - **Pummel** is now an Attack. It now costs 4 AP, when used with a One-Handed Hammer
@@ -258,7 +260,7 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Reverse Grip** (Versatile Swordsman) now adds -1 Reach while active (down from -30% less)
 - **Riposte** now costs 3 Action Points (up from 2), 15 Fatigue (down from 25). It now grants +10 Melee Defense during its effect. It is now disabled when you get hit or after your first counter-attack. Riposte no longer has a penalty to Hitchance. It can now be used multiple times per round
 - **Sanguine Curse Skill** (**Necorsavant Lord**) can now target empty tiles and affects all enemies on that tiles and its adjacent tiles. It trigger a mental morale check on every affected character with a difficulty of 30 and applies **Sanguine Curse Effect** on a success
-- **Sanguine Curse Effect** is completely reworked. It lasts 2 rounds. Once per round, if the characters moves a tile, deal 15 direct hitpoint damage to it and recover hitpoints on the Necrosavant Lord equal to the damage dealt
+- **Sanguine Curse Effect** is completely reworked. It lasts 2 rounds. Once per round, if the characters moves a tile, deal 15 direct hitpoint damage to it and recover hitpoints on the Necrosavant Lord equal to the damage dealt. The effect is removed when the Necrosavant Lord dies
 - **Shieldwall** effect is now called **Shieldwalling**
 - **Shuffle** (granted by **Dynamic Duo**) no longer puts your partner to the next position in the turn order. It now costs 0 Action Points and 5 Fatigue on all tile types
 - **Poisoned (Spider)** now also reduces the Hitpoints Recovery of the target by 50%
@@ -266,7 +268,6 @@ Hardened reflects my personal vision for a Battle Brothers overhaul: a well-poli
 - **Stab** now costs 3 Action Points (down from 4), 8 Fatigue (up from 7) and is 20% less effective in inflicting Injuries
 - **Strike Down** now has a 100% Chance to Stun (up from 75%) and has a Stun Duration of 1 Turn (down from 2)
 - **Swallow Whole** (from **Large Nachzehrer**) can no longer be used while rooted
-- **Sword Thrust** now has 0% additional Hitchance (up from -20%)
 - **Take Aim** (granted by **Crossbow and Firearm Mastery**) now costs 3 Action Points (up from 2). It now also lowers the Fatigue cost of your next Crossbow or Firearm Attack by 100%. It can now be used with any Firearm instead of only being restricted to the **Handgonne**. **Take Aim** with Firearms no longer enlarges the AoE beyond 6 tiles, when aiming at close range
 - **Taunt** (granted by **Taunt** perk) now has a Range of 4 tiles (up from 3)
 - **Thresh** no longer has 20% chance to stun on a hit
@@ -298,7 +299,7 @@ Skill nerfs as a result of the Reach system:
 
 ### Perks
 
-Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-changes-Side‐By‐Side
+Side-By-Side: https://darxo.github.io/perk-forge/compare.html?ds=reforged,hardened
 
 - **Angler** no longer increases the cost of **Break Free** on the target. It now staggers every character that you net. **Net Pull** now has a Range of 3 (up from 2)
 - **Anticipation** is completely reworked: Take less Damage from the first 2 Attacks you, or your shield receive each battle. This reduction is a percentage equal to your current Ranged Defense plus an additional 10% for each tile between the attacker and you
@@ -342,7 +343,7 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Executioner** no longer works against stunned or sleeping targets. It now works against all rooted targets instead of just a select subset of those effects
 - **Exploit Opening** is completely reworked. It now grants a stacking +10% chance to hit whenever an opponent misses an attack against you. Bonus is reset upon landing a hit (just like Fast Adaptation)
 - **Fast Adaptation** can now trigger multiple times per Attack-Use
-- **Fencer** no longer grants +10% chance to hit or 20% less fatigue cost. It no longer removes the damage type requirement from **Passing Step**. It now causes your fencing swords to lose 50% less durability
+- **Fencer** is completely reworked. It requires either a One-Handed Sword or a Fencing Sword. Your weapon loses 50% less condition. **Lunge** costs -1 Action Point. Unlock **Perforate**
 - **Feral Rage** is completely reworked: Gain 1 Rage Stack whenever you miss a Non-AoE Attack or get hit by an Attack from an enemy, up to a maximum of 4 Stacks. Lose all Rage Stacks when you hit with a Non-AoE Attack. Deal 25% more Damage with Non-AoE Attacks for each Rage Stack. While you have at least 4 Rage Stacks, become Immune to Stuns and take 20% less Hitpoint Damage
 - **Flail Mastery** now makes skills cost 20% less Fatigue (down from 25%). It no longer grants +5% HitChance with **Thresh** and it no longer grants the **From all Sides** perk. You now gain the **From all Sides** effect until the start of your next turn, after you use a Flail Skill. This effect makes you count twice for the purpose of surrounding adjacent enemies
 - **Flail Spinner** now has a 100% chance to procc (up from 50%) but will only target a random different valid enemy
@@ -482,6 +483,7 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Assassin** now has +5 to minimum Ranged Skill (up from 0) and +10 to maximum Ranged Skill (up from 0)
 - **Bowyer** now has -5 minimum Hitpoints (down from 0), +15 minimum Ranged Skill (up from +10) and +15 maximum Ranged Skill (up from +10)
 - **Butcher** loses the Hitchance Bonus with **Butchers Cleaver**
+- **Executioner** no longer unlocks **Executioner** perk for free, but he still gains access to it on his perk tree
 - **Farmhand** loses the Hitchance Bonus with **Pitchforks** and **Hooked Blades**
 - **Hedge Knight** now has 67 minimum Hitpoints (up from 62)
 - **Indebted** now randomly roll any one of the exclusive perk groups (except pauper). Their stat ranges are reverted to how they are in vanilla
@@ -550,15 +552,15 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Ancient Spear** now deals 30-40 damage (up from 20-35), has 10 Weight (up from 6) and costs 750 Crowns (up from 150)
 - **Ancient Sword** loses **Stab** and gains **Deathblow** (costing 5 Action Points and 15 Fatigue)
 - **Barrowkin Axe** now deals 35-50 Damage (up from 30-45), 130% Armor Damage (up from 120%), 30% Armor Penetration (down from 35%), 16 Shielddamage (up from 14), has 4 Reach (up from 3), 80 Condition (up from 76) and costs 2300 Crowns (up from 800). It no longer uses different visual variants
-- **Barrowkin Battle Axe** now deals 60-80 Damage (up from 45-65), 140% Armor Damage (up from 135%), 40% Armor Penetration (down from 45%), +0% Headshot Chance (down from +5%), 12 Weight (down from 14), 32 Shielddamage (down from 24), 64 Condition (down from 72), 6 Reach (up from 5) and costs 1700 Crowns (up from 1650). It no longer has any discount on its weapon skills, loses **Chop** and gains **Roundswing**. It no longer uses different visual variants
+- **Barrowkin Battle Axe** now deals 60-80 Damage (up from 45-65), 140% Armor Damage (up from 135%), +0% Headshot Chance (down from +5%), 12 Weight (down from 14), 32 Shielddamage (up from 24), 64 Condition (down from 72), 6 Reach (up from 5) and costs 1700 Crowns (up from 1650). It no longer has any discount on its weapon skills, loses **Chop** and gains **Roundswing**. It no longer uses different visual variants
 - **Barrowkin Cleaver** now deals 45-55 Damage (up from 30-45), 85% Armor Damage (up from 80%), 25% Armor Penetration (down from 30%), 4 Reach (up from 3), 12 Weight (up from 10), 80 Condition (up from 60) and costs 1900 Crowns (up from 650)
 - **Barrowkin Greataxe** now deals 80-100 Damage (up from 80-95), 40% Armor Penetration (down from 45%), 32 Shielddamage (down from 40), 80 Condition (down from 88), 6 Reach (up from 5) and costs 2800 Crowns (Up from 2000)
-- **Barrowkin Voulge** now deals 60-85 Damage (up from 55-70), 30% Armor Penetration (down from 35%), +5% Headshot Chance (down from +10%), 7 Reach (up from 6), 64 Condition (up from 60) and costs 1600 Crowns (down from 2000)
+- **Barrowkin Long Blade** now deals 60-85 Damage (up from 55-70), 30% Armor Penetration (down from 35%), +5% Headshot Chance (down from +10%), 7 Reach (up from 6), 64 Condition (up from 60) and costs 1600 Crowns (down from 2400)
 - **Named Barrowkin 2H Axe** is now fully based on the **Barrowkin Greataxe** instead of a **Bardiche**
 - **Named Barrowkin 2H Sword** is now based on a **Warbrand**. Additionally it gains **Split**, deals 60-80 Damage (up from 55-75) and has 14 Weight (up from 12)
 - **Battle Axe** now deals 60-80 Damage (up from 50-70), 32 Shield Damage (up from 26), has 10 Weight (down from 14), 140% Armor Damage (up from 125%), 0% Headshot Chance (down from 5%) and costs 1200 Crowns (down from 1950). It now has the skills **Split Man**, **Round Swing** and **Split Shield**. Named **Battle Axes** will no longer appear
 - **Berserk Chain** now has 40% Armor Penetration (up from 30%), 4 Reach (down from 5) and deals 65-100 Damage (down from 60-110)
-- **Boondock Bow** now deals 30-45 Damage (up from 25-40), has 50% Armor Damage (down from 55%) and 40% Armor Penetration (up from 30%)
+- **Boondock Bow** now deals 30-45 Damage (up from 25-40), has 50% Armor Damage (down from 55%) and 40% Armor Penetration (up from 35%)
 - **Broken Ancient Bladed Pike** now deals 130% Armor Damage (up from 80%). It gains the **Spear** Weapontype
 - **Cruel Falchion** is now a Sword/Dagger hybrid. It now also grant **Stab**
 - **Crossbow** now has 60% Armor Penetration (up from 50%), 50% Armor Damage (down from 70%) and costs 900 Crowns (up from 750)
@@ -574,14 +576,14 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Firelance** now also has the **Firearm** weapontype
 - **Flail** now deals 30-55 damage (up from 25-55) and has 3 Reach (down from 4)
 - **Gnarly Staff** now has 8 Weight (up from 4)
-- **Goblin Pike** now has 6 Reach (down from 7) and gains the **Spear** Weapontype
+- **Goblin Pike** gains the **Spear** Weapontype
 - **Greatsword** loses **Split Shield**. It now costs 2000 Crowns (down from 2400)
-- **Halberd** loses the **Polearm** weapon type, has 6 Reach (down from 7), 14 Weight (down from 16) and costs 1600 Crowns (down from 2500). It now has the skills **Strike** (same skill as **Long Axe**) and **Demolish Armor**
+- **Halberd** loses the **Polearm** weapon type, has 6 Reach (down from 7), 14 Weight (down from 18) and costs 1600 Crowns (down from 2500). It now has the skills **Strike** (same skill as **Long Axe**) and **Demolish Armor**
 - **Head Chopper** now has 4 Reach (up from 3)
 - **Head Splitter** now has 4 Reach (up from 3) and deals 20 Shield Damage (up from 16)
 - **Heavy Crossbow** now has 60% Armor Penetration (up from 50%), 50% Armor Damage (down from 75%) and +2 Fatigue Cost for its weapon skills
 - **Hooked Blade** now deals 40-60 Damage (down from 40-70) and costs 550 Crowns (down from 700)
-- **Hunting Bow** now has 50% Armor Damage (down from 55%) and costs 800 Crowns (up from 400)
+- **Hunting Bow** now has 50% Armor Damage (down from 55%) and costs 800 Crowns (up from 600)
 - **Knife** now deals 15-20 Damage (down from 15-25)
 - **Light Crossbow** now has 60% Armor Penetration (up from 50%), 50% Armor Damage (down from 60%) and costs 400 Crowns (up from 300)
 - **Longsword** now deals 45-55 damage (down from 65-85) has Armor Penetration of 30% (up from 25%), 75% Armor Damage (down from 100%), +0% Headshot Chance (down from +5%), 6 Reach (up from 5) and costs 1200 Crowns (down from 2400). It loses **Overhead Strike** and gains **Swing**. Its skills no longer have any discount. It can no longer appear as a named weapon
@@ -591,7 +593,6 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **Pickaxe** now has 12 Weight (up from 10)
 - **Pike** gains the **Spear** Weapontype
 - **Player Banner** now causes -5 to Ranged Defense and it grants **Repel**
-- **Poleaxe** and its named versions can no longer be bought or found
 - **Poleflail** now has 5 Reach (down from 6) and costs 1600 Crowns (up from 1400). Its skills **Flail** and **Lash** now cost 6 Action Points (up from 5)
 - **Qatal Dagger** now has 50% Armor Damage (down from 70%)
 - **Reinforced Boondock Bow** now deals 40-55 Damage (up from 30-50), has 50% Armor Damage (down from 60%) and 40% Armor Penetration (up from 35%)
@@ -614,7 +615,7 @@ Just the images side-by-side: https://github.com/Darxo/Hardened/wiki/Perk-change
 - **War Bow** now has 50% Armor Damage (down from 60%), 8 Weight (up from 6) and +2 Fatigue Cost for its weapon skills
 - **Warbrand** now deals 65-75 damage (up from 50-75), has a Armor Penetration of 30% (up from 20%), 12 Weight (up from 10), +0% Headshot Chance (down from +5%) and costs 2600 Crowns (up from 1600). It loses **Split** and gains **Riposte**. Its skills no longer have a custom cost. The **Named Warbrand** no longer has any custom damage bonus
 - **Warhammer** now has 12 Weight (up from 8)
-- **Warfork** now has 14 Weight (up from 12) and costs 400 Crowns (down from 600)
+- **Warfork** now has 14 Weight (up from 10) and costs 400 Crowns (down from 600)
 - **Warscythe** now deals 55-75 Damage (down from 55-80), 120% Armor Damage (up from 105%) and costs 1000 Crowns (up from 700)
 - **Wonky Bow** now deals 30-45 damage (down from 30-50) a Range of 6 (down from 7), 0% Hitchance bonus (up from -10%) and costs 150 Crowns (up from 100)
 - **Woodcutters Axe** now deals 40-65 damage (from 35-70) and no longer has any discount on its weapon skills
@@ -626,7 +627,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 
 **Vanilla:**
 - **Adorned Mail Shirt** now has 150 Condition (up from 130), 16 Weight (up from 11) and costs 1050 Crowns (up from 800)
-- **Animal Hide Armor** now has 50 Condition (up from 45) and 8 Weight (up from 0)
+- **Animal Hide Armor** now has 50 Condition (up from 45) and 8 Weight (up from 3)
 - **Apron** now has 50 Condition (up from 25), 9 Weight (up from 0) and costs 70 Crowns (up from 55)
 - **Assassins Robe** now has 80 Condition (down from 120) and 4 Weight (down from 9)
 - **Basic Mail Shirt** now has 130 Condition (up from 115), 15 Weight (up from 11) and costs 600 Crowns (up from 450)
@@ -747,7 +748,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - **Jester's Hat** now has 40 Condition (up from 30), 6 Weight (up from 0), -1 Vision (down from 0) and costs 40 Crowns (down from 70)
 - **Kettle Hat with Closed Mail** now has 18 Weight (up from 17)
 - **Kettle Hat with Mail** now has 230 Condition (up from 215), 16 Weight (up from 14), -1 Vision (up from -2) and costs 1700 Crowns (up from 1500)
-- **Kettle Hat with Rusty Mail** now has 220 Condition (down from 245), -1 Vision (up from -2) and costs 1700 Crowns (up from 1250)
+- **Kettle Hat with Rusty Mail** now has 220 Condition (down from 230), -1 Vision (up from -2) and costs 1700 Crowns (up from 1050)
 - **Leather Facewrap** now has 2 Weight (up from 0), -2 Vision (up from -3) and costs 50 Crowns (up from 0)
 - **Leather Head Wrap** now has 50 Condition (up from 40), 5 Weight (up from 2), -1 Vision (down from 0) and costs 80 Crowns (up from 60)
 - **Leather Headband** now has 20 Condition (down from 30), 2 Weight (up from 0) and costs 20 Crowns (down from 30)
@@ -775,7 +776,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - **Rachegeist's Helm** is now called **Rachegeist's Full Helm**. It now has 23 Weight (up from 18) and grants +10 Threat
 - **Reinforced Mail Coif** now has 120 Condition (up from 100), 6 Weight (up from 5), -2 Vision (down from -1) and costs 600 Crowns (up from 300)
 - **Rusty Mail Coif** now has 8 Weight (up from 4) and costs 200 Crowns (up from 150)
-- **Occult Eye Mask** now has 20 Condition (up from 10) and costs 200 Crowns (up from 0)
+- **Occult Eye Mask** now has 20 Condition (down from 30) and costs 200 Crowns (up from 0)
 - **Open Faced Sallet Helmet** now has 7 Weight (up from 5) and costs 2000 Crowns (up from 1200)
 - **Southern Head Wrap** now has 3 Weight (up from 0), -1 Vision (down from 0) and costs 30 Crowns (down from 50)
 - **Southern Helmet with Coif** now has 180 Condition (down from 200) and -1 Vision (up from -2)
@@ -885,7 +886,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - **Bounty Hunter** now costs 2500 Crowns (down from 4000). He now grants +5% for enemies to become champions (up from +3%). He no longer grants Crowns when you kill champions
 - **Brigand** no longer reveals Caravans on the world map. Instead you travel 20% faster while following a visible enemy on the world map
 - **Drill Sergeant** now provides 2% Experience per level below 11 (down from 4%), just like in Vanilla. He now requires a brother with a permanent injury to be dismissed, just like in Vanilla
-- **Lookout** no longer grants 25% more vision at all times. She now always provides a scouting report for enemies near you, just like "Band of Poachers" origin
+- **Lookout** no longer grants 25% more vision or doubles your scouting speed. She now always provides a scouting report for enemies near you, just like "Band of Poachers" origin
 - **Minstrel Follower** now costs 500 Crowns (down from 2000) and no longer makes Tavern Rumors more useful. He now requires you to visit 15 Settlements to unlock (instead of all of them)
 - **Negotiator** now costs 2500 Crowns (down from 3000) and is completely reworked. He now doubles the additional pay you gain from successfully negotiating additional pay. He also grants 100% faster decay of negative Relation and 15% slower decay of friendly Relation
 - **Paymaster Retinue** no longer requires you to have 16 Brothers in order to unlock. He now requires you to have a day expense of at least 500 crowns. He now reduces your Wage by 25% (up from 15%)
@@ -955,6 +956,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - **Fast Brigands** now spawn in the Backline
 - **Master Archers** are now 50% more attractive (up from 10% more)
 - **Brigand Killer** and **Brigand Marauder** can now appear as Champions
+- **Noble Fencer** no longer spawn with **Estoc** or its named version
 
 **Barbarian**
 - **Barbarian Madman** loses **Executioner**, **Menacing**, **Feral Rage**, **Battle Forged** and **Resilient**. He gains **Fast Adaption**, **Survival Instinct** and **Cleaver Mastery**. He now has 0 Melee Defense (down from 10) and 0 Ranged Defense (down from 10). He now has 320 Body Armor (up from 300) and 310 Head Armor (up from 300)
@@ -962,6 +964,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 **Beasts:**
 - **Donkeys** now grant 0 XP (down from 50 XP). They can now be rooted, injured, bled and poisoned. Since they are non-combatants this is mostly a cosmetic change
 - **Direwolf Bite** costs 10 Fatigue (up from 6)
+- **Hexen** lose **Beckon**
 - **Hyena Bite** costs 10 Fatigue (up from 6)
 - All **Ifrits** can now free themselves from nets and roots. They take no Burning Damage (up from 90% less), full damage from blunt ranged attacks (down from 66% less) and 50% less damage from Piercing Damage (down from 50% less against melee and 66% less against ranged). The damage reduction on Ifrits now also affects the armor damage they receive
 - Enraged **Kraken Tentacles** no longer use **Ensnare**
@@ -990,13 +993,12 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 ### Champion Spawnchance Adjustments
 
 - **Ancient Honor Guard** 2% Chance (up from 1%)
-- **Ancient Legatus** 5% Chance (up from 1%)
 - **Ancient Palatini** (Polearm Variant) 2% Chance (up from 1%)
 - **Barbarian Chosen** 2% Chance (up from 1%)
 - **Bladedancer** 3% Chance (up from 2%)
 - **Brigand Leader** 5% Chance (up from 1%)
-- **Brigand Killer**: 2% Chance (up from 1%)
-- **Brigand Marauder** 2% Chance (up from 1%)
+- **Brigand Killer**: 2% Chance (up from 0%)
+- **Brigand Marauder** 2% Chance (up from 0%)
 - **Brigand Baron** 10% Chance (up from 1%)
 - **Desert Stalker** 3% Chance (up from 2%)
 - **Gladiator** 3% Chance (up from 2%)
@@ -1004,7 +1006,7 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 - **Hedge Knight** 3% Chance (up from 2%)
 - **Man at Arms** 2% Chance (up from 1%)
 - **Master Archer** 3% Chance (up from 2%)
-- **Necrosavant Lord** 5% Chance (up from 1%)
+- **Necrosavant Lord** 10% Chance (up from 5%)
 - **Noble Anointed Knight** 10% Chance (up from 2%)
 - **Noble Fencer** 2% Chance (up from 1%)
 - **Nomad Executioner** 3% Chance (up from 2%)
@@ -1037,9 +1039,9 @@ Side-by-side comparison between Old and New: https://github.com/Darxo/Hardened/w
 	- **Noble Anointed Knights** now require 700 (up from 450)
 	- **Noble Marshals** now require 400 (up from 350)
 	- **Noble Heralds** now require 500 (up from 350)
-	- **Brigand Pillager** now require 120 (up from 140)
-	- **Brigand Robber** now require 120 (up from 100)
-	- **Brigand Bandit** now require 185 (up from 150)
+	- **Brigand Vandal** now require 120 (down from 140)
+	- **Brigand Scoundrel** now require 120 (up from 100)
+	- **Brigand Robber** now require 185 (up from 150)
 	- **Brigand Killer** now require 250 (up from 225)
 	- **Brigand Baron** now require 500 (up from 350)
 	- **Necrosavant Lord** now require 600 (up from 290)
@@ -1281,23 +1283,24 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 ### Attackable Locations
 
 - Hostile Locations now hide their Defender Line-Up during night
+- Disable the Reforged feature of scouting hidden garrisons by camping near them
 - All Undead and Zombie locations can now send out roaming parties
 - Hostile Locations will no longer spawn roaming parties or defenders while you are within 2 tiles of it
 - At the start of each new campaign ~3 additional **Bandit Hideouts** are spawned in the world
 - Fortification Walls are now guaranteed to have an opening in all 6 directions (up from 4)
 - Named weapons now have a 40% chance to be the chosen item type for camps (up from 25,9%). Named shields, helmets and armor now have a 20% chance to be chosen (down from 24,7%)
 - All non-unique hostile world locations now have standardized resources, influenced by a faction difficulty multipliers. The following resources already include these difficulty multiplier [Visual Overview Here](https://docs.google.com/spreadsheets/d/1fOc6TcgiVm9P_iOyVoqwYNoXETsnuc9I_4YbblBHV18/edit?gid=2122483876#gid=2122483876):
-	- **Brigand Hideouts** now have 100 Resources (up from 80)
+	- **Brigand Hideouts** now have 100 Resources (up from 70)
 	- **Brigand Camps** now have 200 Resources (up from 180)
 	- **Brigand Forts** now have 250 Resources (down from 300). They can now sometimes drop a smoke pot or a flash pot in place of a regular treasure
-	- **Barbarian Shelters** now have 120 Resources (up from 80)
-	- **Barbarian Camps** now have 240 Resources (up from 200)
+	- **Barbarian Shelters** now have 120 Resources (up from 75)
+	- **Barbarian Camps** now have 240 Resources (up from 180)
 	- **Barbarian Sancutaries** now have 300 Resources (down from 325)
-	- **Draugr Barrows** now have 280 Resources (up from 200)
+	- **Draugr Barrows** now have 280 Resources (up from 250)
 	- **Draugr Crypts** now have 350 Resources (down from 400)
 	- **Draugr Fane** now have 420 Resources (down from 600) and a VisibilityMult of 1.5 (up from 1.0)
-	- **Goblin Hideouts** now have 120 Resources (up from 80)
-	- **Goblin Camps** now have 180 Resources (up from 150)
+	- **Goblin Hideouts** now have 120 Resources (up from 70)
+	- **Goblin Camps** now have 180 Resources (up from 120)
 	- **Goblin Outposts** now have 240 Resources (up from 200)
 	- **Goblin Ruins** now have 180 Resources (up from 150)
 	- **Goblin Settlements** now have 300 Resources (down from 350)
@@ -1307,14 +1310,14 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 	- **Orc Hideouts** now have 140 Resources (up from 70)
 	- **Orc Caves** now have 210 Resources (up from 100) and are guaranteed to drop 1 loot item (up from 50% chance)
 	- **Orc Ruins** now have 210 Resources (up from 150)
-	- **Orc Camps** now have 280 Resources (up from 225)
-	- **Undead Crypts** now have 200 Resources (up from 180). They drop an additional alcoholic beverage and 5-15 Tools (up from 0)
+	- **Orc Camps** now have 280 Resources (up from 140)
+	- **Undead Crypts** now have 200 Resources (down from 230). They drop an additional alcoholic beverage and 5-15 Tools (up from 0)
 	- **Undead Mass Graves** now have 240 Resources (up from 200)
 	- **Undead Buried Castles** now have 300 Resources (down from 350). They now also drop either a Flash Pot, Fire Pot or Smoke Pot. They can now spawn up to 15 tiles from the nearest settlement (down from 20) and can now also spawn on steppe and desert
 	- **Undead Ruins** (Zombies) now have 150 Resources (down from 180), if they are generated by the Zombie Faction and 180 Resources, if generated by the Skeleton Faction. They drop 1 Loot item (down from 2-3), 20-100 Crowns (down from 0-200) and 2-10 Tools
 	- **Undead Hideouts** now have 100 Resources (up from 80). They now show their banner
 	- **Undead Graveyards** now have 150 Resources (up from 130). They drop 1 loot item (up from 0-1), 10-80 Crowns (down from 1-200) and 2-8 Tools
-	- **Undead Necromancers Lair** now has 250 Resources (up from 150) and it drops 8-20 Tools (up from 0)
+	- **Undead Necromancers Lair** now has 250 Resources (down from 300) and it drops 8-20 Tools (up from 0)
 - All Factions which build locations got their spawn behavior and rules tweaked. The most notable changes are:
 	- **Brigands** now build up to 12 Locations by default (up from 9). No Brigand Location type can now take up more than 40% of their total locations
 	- **Skeletons** now spawn now spawn up to 12 Locations (down from 16) and +6 additional locations during the undead crisis (down from +8). No Undead Location type can now take up more than 50% of their total locations. Skeleton Ruins can now appear in Steppe areas
@@ -1458,7 +1461,6 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - Add Setting (on) to display a glowing red eyes effect on any human-sized character, who is under the effect of **Killing Frenzy**, **Berserking Mushrooms** or has 3 stacks of **Decisive**
 - Corpses of resurrecting Zombies and Humans now emit a slight purple particle effect
 - Play dodge-animation for many actors when they dodge a ranged attack
-- While previewing movement, tile tooltips show calculations for getting hit by enemies while in zone of control. If not in zone of control tile tooltip instead indicates that
 - Whenever you preview a movement during combat, briefly highlight adjacent enemies, who would get a zone of control attack against you
 - Play flee animation (short white blink) and fleeing sound effect, whenever an actors morale changes from another state to fleeing
 - When a Brother dies (without getting struck down), a black skull will raise from his corpse
@@ -1654,6 +1656,7 @@ Player Party Strength (influences NPC world party decisions) is the sum of your 
 - Reduce scroll speed of origin selection to 0.5 (down from 5)
 - All effects of the difficulty settings are now listed as tooltips before world generation
 - Shorten **Reach** tooltip line on weapons
+- Add Setting (1.0) for the size of a glow, that is displayed at the top or bottom edge of scrollable lists, while there is more content to scroll to in that direction
 
 ## Mods
 
@@ -1716,12 +1719,10 @@ This section talks about adjustments made to other optional mods, when present a
 - Fix rare cases of contracts triggering start function multiple times
 - Fix undead (skeleton) faction spawning zombie locations (it is the job of the zombie faction to spawn their own locations)
 - Fix poisons inflicted by coated weapons not playing a sound effect
-- Fix multiple adjacent locations being attackable at the same time
 - Fix Goblin Settlements not respecting the distance to other locations when spawning
 - Fix overlay icon y-offset on hills which are currently cut-off because of a low camera level
 - Fix **Blacksmith Follower** increasing the odds of looting weapons from NPCs
 - Fix some positional effects (e.g. Lone Wolf or Entrenched) visually persisting outside of combat
-- Unique Locations are no longer attackable, if there is a party, hostile to the player, directly next to it (fixes exploit for skipping Goblin City quest)
 - **Knock Back** now displays its hitchance bonus correctly in the preview
 - Fix Armor Items and Accessories not being swappable during Tactical Scenarios
 - Fix enemies in Tactical Scenarios sometimes playing too defensive
@@ -1778,7 +1779,6 @@ This section talks about adjustments made to other optional mods, when present a
 
 - Fix various compatibility Issues when trying to start or end Tactical Scenarios
 - **Calculated Strikes** now works against stunned enemies
-- **Cheap Trick** now works with delayed skill executions (like Lunge or Aimed Shot)
 - The perks **Strengh in Numbers** and **Dynamic Duo** now instantly update the actors stats, if another actor moves adjacent to or away from them
 - Improve **Shieldwall effect** when viewed as a nested tooltip
 - Fix **Sergeant** perk not showing any perk description
@@ -2010,7 +2010,7 @@ This section can be skipped by any regular user. It is only meant as an overview
 
 # Requirements
 
-- Reforged
+- Reforged 0.9.4 or newer
 
 # Known Issues:
 

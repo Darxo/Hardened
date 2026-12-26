@@ -1,5 +1,6 @@
 ::Const.Combat.DoubleGripDamageMult = 1.2;	// Vanilla: 1.25
 
+// The reforged hook for this perk is being sniped
 ::Hardened.HooksMod.hook("scripts/skills/special/double_grip", function(q) {
 	// Public
 	q.m.HD_NonAttackFatigueMult <- 0.8;
