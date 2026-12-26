@@ -75,6 +75,7 @@
 			_properties.DamageTotalMult *= damageMult;
 
 			_properties.MeleeSkill += this.m.MeleeSkillAdd;
+			this.m.HitChanceBonus += this.m.MeleeSkillAdd; // For Hitfactor
 		}
 	}
 });
