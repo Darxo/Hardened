@@ -1155,15 +1155,22 @@ local adjustedDescriptions = [
 		Key = "RF_Fencer",
 		Description = ::UPD.getDescription({
 			Fluff = "Master the art of fighting with a nimble sword",
-			Requirement = "Fencing Sword",
-			Effects = [{
-				Type = ::UPD.EffectType.Passive,
-				Description = [
-					"Your weapon loses " + ::MSU.Text.colorPositive("50%") + " less condition",
-					"When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by " + ::MSU.Text.colorPositive(1),
-					"When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by " + ::MSU.Text.colorPositive(1) + " tile",
-				],
-			}],
+			Requirement = "One-Handed Sword or Fencing Sword",
+			Effects = [
+				{
+					Type = ::UPD.EffectType.Passive,
+					Description = [
+						"Your weapon loses " + ::MSU.Text.colorPositive("50%") + " less condition",
+						"[$ $|Skill+lunge_skill] costs " + ::MSU.Text.colorPositive(-1) + " [Action Points|Concept.ActionPoint]",
+					],
+				},
+				{
+					Type = ::UPD.EffectType.Active,
+					Description = [
+						"Unlock [$ $|Skill+perforate_skill]",
+					],
+				},
+			],
 		}),
 	},
 	{
