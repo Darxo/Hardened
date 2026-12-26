@@ -455,15 +455,9 @@
 		if (this.isOnCooldown())
 		{
 			local remainingCooldown = this.m.HD_RoundLastUsed + this.m.HD_Cooldown - ::Time.getRound();
-			local cooldownText = "Can be used again ";
-			if (remainingCooldown > 1)
-			{
-				cooldownText += "in " + ::MSU.Text.colorNegative(remainingCooldown) + ::Reforged.Mod.Tooltips.parseString(" [rounds|Concept.Round]");
-			}
-			else
-			{
-				cooldownText += ::Reforged.Mod.Tooltips.parseString("next [round|Concept.Round]");
-			}
+			local cooldownText = remainingCooldown > 1
+				? "Can be used again in " + ::MSU.Text.colorNegative(remainingCooldown) + ::Reforged.Mod.Tooltips.parseString(" [rounds|Concept.Round]")
+				: ::Reforged.Mod.Tooltips.parseString("Can be used again next [round|Concept.Round]");
 
 			ret.push({
 				id = 42,
@@ -496,15 +490,15 @@
 
 		if (this.m.HD_LastsForTurns == 1)
 		{
-			local entry = {
+			local durationText = actor.isActiveEntity()
+				? "Lasts until the end of this [turn|Concept.Turn]"
+				: "Lasts until the end of your [turn|Concept.Turn]";
+			ret.push({
 				id = 42,	// we use the same ID as cooldown as both tooltips should never appear on the same skill
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "Lasts until the end of ",
-			};
-			entry.text += actor.isActiveEntity() ? "this": "your";
-			entry.text += ::Reforged.Mod.Tooltips.parseString(" [turn|Concept.Turn]");
-			ret.push(entry);
+				text = ::Reforged.Mod.Tooltips.parseString(durationText),
+			});
 		}
 		else if (this.m.HD_LastsForTurns > 1)
 		{
