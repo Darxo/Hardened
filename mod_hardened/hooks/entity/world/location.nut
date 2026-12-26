@@ -145,22 +145,6 @@
 		mockObjectRand.cleanup();
 	}
 
-	q.getTroops = @(__original) { function getTroops()
-	{
-		// Vanilla Fix: Prevent multiple different locations from entering the same fight against the player
-		// Vanilla adds any participating party into a global ::World.State.m.PartiesInCombat array.
-		// The best way to make vanilla ignore any party is by pretending like we have no troops
-		foreach (party in ::World.State.m.HD_IsGeneratingCombatProperties)
-		{
-			if (party.isLocation())
-			{
-				return [];
-			}
-		}
-
-		return __original();
-	}}.getTroops;
-
 	q.setDefenderSpawnList = @(__original) { function setDefenderSpawnList( _spawnlist )
 	{
 		__original(_spawnlist);
