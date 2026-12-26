@@ -38,6 +38,18 @@
 		return ret;
 	}
 
+	q.onUpdate = @(__original) function( _properties )
+	{
+		__original(_properties);
+
+		// Every death causes an update() on all other actors, via the MSU event onOtherActorDeath
+		// At that point the dying caster still counts as alive, so we need to check for isDying too
+		if (::MSU.isNull(this.m.Caster) || !this.m.Caster.isAlive() || this.m.Caster.isDying())
+		{
+			this.removeSelf();
+		}
+	}
+
 	q.onMovementStarted = @(__original) function( _tile, _numTiles )
 	{
 		__original(_tile, _numTiles);
@@ -70,8 +82,14 @@
 	}
 
 // New Functions
+	// Deal _damage damage to the owner of this debuff and transfer it to this.m.Caster
+	// Does nothing, if the caster is no longer alive
 	q.transferBlood <- function( _damage )
 	{
+		// We need a local reference, because this.m.Caster is set to null during onDeath, if the damage kills our owner
+		local caster = this.m.Caster;
+		if (::MSU.isNull(caster) || !caster.isAlive()) return;
+
 		local hitInfo = clone ::Const.Tactical.HitInfo;
 		hitInfo.DamageRegular = _damage;
 		hitInfo.DamageDirect = 1.0;
@@ -79,21 +97,29 @@
 		hitInfo.BodyDamageMult = 1.0;
 		hitInfo.FatalityChanceMult = 0.0;
 
+		// We save these now, because our owner is no longer placed on the map, if the damage kills them
 		local actor = this.getContainer().getActor();
+		local tile = actor.getTile();
+		local pos = actor.getPos();
+		local isHiddenToPlayer = actor.isHiddenToPlayer();
+
 		local oldHitpoints = actor.getHitpoints();
-		actor.onDamageReceived(this.m.Caster, this, hitInfo);
+		actor.onDamageReceived(caster, this, hitInfo);
 		local stolenHitpoints = oldHitpoints - actor.getHitpoints();
 		if (stolenHitpoints <= 0) return;
 
-		if (!actor.isHiddenToPlayer())
+		if (!isHiddenToPlayer)
 		{
-			this.spawnIcon("rf_sanguine_curse_effect", actor.getTile());
+			this.spawnIcon("rf_sanguine_curse_effect", tile);
 			if (this.m.SoundOnUse.len() != 0)
 			{
-				::Sound.play(::MSU.Array.rand(this.m.SoundOnUse), ::Const.Sound.Volume.RacialEffect, actor.getPos());
+				::Sound.play(::MSU.Array.rand(this.m.SoundOnUse), ::Const.Sound.Volume.RacialEffect, pos);
 			}
 		}
 
-		this.m.Caster.recoverHitpoints(stolenHitpoints, true)
+		if (!::MSU.isNull(caster) && caster.isAlive()) // Caster could have died by something like an on-death explosion
+		{
+			caster.recoverHitpoints(stolenHitpoints, true);
+		}
 	}
 });
