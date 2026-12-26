@@ -50,7 +50,7 @@
 		{
 			if (weapon.isWeaponType(::Const.Items.WeaponType.Cleaver))
 			{
-				this.getSkills().add(::new("scripts/skills/perks/rf_perk_sanguinary"));
+				this.getSkills().add(::new("scripts/skills/perks/perk_rf_sanguinary"));
 			}
 			else if (weapon.isWeaponType(::Const.Items.WeaponType.Dagger))
 			{
