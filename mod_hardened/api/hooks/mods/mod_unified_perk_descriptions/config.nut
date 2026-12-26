@@ -24,6 +24,13 @@
 
 	::MSU.Table.merge(info, _info);
 
+	// We translate every text individually. Rosetta usually does that by hooking this function, but its hook is lost because of our overwrite
+	local translate = ::Hardened.util.translate;
+	foreach (key in ["Fluff", "Requirement", "Footer"])
+	{
+		if (info[key] != "") info[key] = translate(info[key]);
+	}
+
 	info.Passives <- [];
 	info.Actives <- [];
 	info.OneTimeEffects <- [];
@@ -31,26 +38,27 @@
 
 	foreach (effectInfo in info.Effects)
 	{
+		local description = effectInfo.Description.map(@(_text) translate(_text));
 		switch (effectInfo.Type)
 		{
 			case ::UPD.EffectType.Passive:
 				info.Passives.push({
 					Name = "Name" in effectInfo ? effectInfo.Name : "",
-					Description = effectInfo.Description
+					Description = description
 				})
 				break;
 
 			case ::UPD.EffectType.Active:
 				info.Actives.push({
 					Name = "Name" in effectInfo ? effectInfo.Name : "",
-					Description = effectInfo.Description
+					Description = description
 				})
 				break;
 
 			case ::UPD.EffectType.OneTimeEffect:
 				info.OneTimeEffects.push({
 					Name = "Name" in effectInfo ? effectInfo.Name : "",
-					Description = effectInfo.Description
+					Description = description
 				})
 				break;
 
@@ -58,7 +66,7 @@
 			case ::UPD.EffectType.Clarification:
 				info.Clarifications.push({
 					Name = "Name" in effectInfo ? effectInfo.Name : "",
-					Description = effectInfo.Description
+					Description = description
 				})
 				break;
 
