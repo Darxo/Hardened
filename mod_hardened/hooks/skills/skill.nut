@@ -18,8 +18,9 @@
 
 		// Now we snipe the very next log, if it was a hard-coded "uses"-log. Vanilla has done this for a few skills
 		local skillName = this.getName();
+		local rawSkillName = this.m.Name;	// Hard-coded logs always contain the untranslated name
 		local mockObject = ::Hardened.mockFunction(::Tactical.EventLog, "log", function( _text ) {
-			if (_text.find(" uses ") != null && _text.find(skillName) != null)
+			if (_text.find(" uses ") != null && (_text.find(skillName) != null || _text.find(rawSkillName) != null))
 			{
 				return { done = true, value = null };
 			}
