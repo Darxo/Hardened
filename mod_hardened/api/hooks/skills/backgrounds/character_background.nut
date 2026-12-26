@@ -40,7 +40,7 @@
 // New Functions
 	q.HD_getNamePlural <- function()
 	{
-		local pluralName = this.getNameOnly();
+		local pluralName = this.m.Name;	// Not getNameOnly(), because that one may already be translated
 
 		if (pluralName.len() >= 3 && pluralName.slice(pluralName.len() - 3) == "man")
 		{
