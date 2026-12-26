@@ -12,21 +12,23 @@
 	}
 }
 
+// Our hook of XBBCODE.process (js) turns the minus sign of colored negative numbers into an en dash with non-breaking spaces around it
+// Those spaces take up too much room in the actor tooltip. So we already insert the en dash here, without spaces, which the js side then ignores
+local replaceMinusSigns = function( _text )
+{
+	return ::MSU.String.replace(_text, "]-", "]–", true);
+}
+
 local oldGetVisionElement = ::Reforged.TacticalTooltip.getVisionElement;
 ::Reforged.TacticalTooltip.getVisionElement = function( _actor )
 {
-	// Fix: Remove unwanted non-breaking spaces from actor tooltip elements
-	// They get added by our hook of ::MSU.Text.color
-	local ret = oldGetVisionElement(_actor);
-	return ::MSU.String.replace(ret, "&nbsp", "", true);
+	return replaceMinusSigns(oldGetVisionElement(_actor));
 }
 
 local oldGetTooltipAttributesSmall = ::Reforged.TacticalTooltip.getTooltipAttributesSmall;
 ::Reforged.TacticalTooltip.getTooltipAttributesSmall = function( _actor, _startID )
 {
-	// Fix: Remove unwanted non-breaking spaces from actor tooltip elements
-	// They get added by our hook of ::MSU.Text.color
 	local ret = oldGetTooltipAttributesSmall(_actor, _startID);
-	ret.text = ::MSU.String.replace(ret.text, "&nbsp", "", true);
+	ret.text = replaceMinusSigns(ret.text);
 	return ret;
 }
