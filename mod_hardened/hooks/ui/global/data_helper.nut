@@ -70,6 +70,17 @@
 		return ret;
 	}
 
+	q.convertEntityHireInformationToUIData = @(__original) function( _entity )
+	{
+		local ret = __original(_entity);
+
+		// We pass these button texts from here, because texts from the js side can't be translated
+		ret.HD_DismissText <- ::Hardened.util.translate("Dismiss");
+		ret.HD_TryoutText <- ::Hardened.util.translate("Try out");
+
+		return ret;
+	}
+
 	q.convertEntityToUIData = @(__original) function( _entity, _activeEntity )
 	{
 		local ret = __original(_entity, _activeEntity);

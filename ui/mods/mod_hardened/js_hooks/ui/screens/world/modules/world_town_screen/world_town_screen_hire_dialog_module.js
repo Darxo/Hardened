@@ -10,14 +10,14 @@ WorldTownScreenHireDialogModule.prototype.updateDetailsPanel = function(_element
 	if(data['IsTryoutDone'])
 	{
 		this.mDetailsPanel.TryoutButton.enableButton(true);
-		this.mDetailsPanel.TryoutButton.findButtonText().text("Dismiss");
+		this.mDetailsPanel.TryoutButton.findButtonText().text(data['HD_DismissText']);
 		this.mDetailsPanel.TryoutButton.addClass('display-block').removeClass('display-none');
 		this.mDetailsPanel.TryoutButton.unbindTooltip();
 		this.mDetailsPanel.TryoutButton.bindTooltip({ contentType: 'msu-generic', modId: Hardened.ID, elementId: 'TownHireDialogModule.DismissButton' });
 	}
 	else
 	{
-		this.mDetailsPanel.TryoutButton.findButtonText().text("Try out");
+		this.mDetailsPanel.TryoutButton.findButtonText().text(data['HD_TryoutText']);
 		this.mDetailsPanel.TryoutButton.unbindTooltip();
 		this.mDetailsPanel.TryoutButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.WorldTownScreen.HireDialogModule.TryoutButton });	// Vanilla tooltip
 	}
