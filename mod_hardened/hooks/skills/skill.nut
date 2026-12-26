@@ -308,48 +308,47 @@
 		}
 	}
 
-	// Generate an array of tags which describe this skill
+	// Generate a string of tags which describe this skill
 	q.HD_getSkillTags <- function()
 	{
-		local itemTags = "";
+		local translate = ::Hardened.util.translate;
+		local join = function( _array, _separator )
+		{
+			local ret = "";
+			foreach (index, entry in _array)
+			{
+				ret += (index == 0 ? "" : _separator) + entry;
+			}
+			return ret;
+		}
+
+		local tags = [];
 		if (this.isAttack())
 		{
-			itemTags += "Attack, ";
-			if (this.isRanged())
-			{
-				itemTags += "Ranged, ";
-			}
-			else
-			{
-				itemTags += "Melee, ";
-			}
+			tags.push("Attack");
+			tags.push(this.isRanged() ? "Ranged" : "Melee");
 		}
-		else itemTags += "Non-Attack, ";
+		else
+		{
+			tags.push("Non-Attack");
+		}
 
-		if (this.isAOE()) itemTags += "AoE, ";
-		if (this.m.HD_IsMobilitySkill) itemTags += "Mobility, ";
+		if (this.isAOE()) tags.push("AoE");
+		if (this.m.HD_IsMobilitySkill) tags.push("Mobility");
 
 		local item = this.getItem();
 		if (!::MSU.isNull(item))
 		{
 			if (item.isItemType(::Const.Items.ItemType.Weapon))
 			{
-				itemTags += "Weapon (";
-				local invisibleBreakTag = "[wbr][/wbr]";
-
-				foreach (weaponType in item.HD_getWeaponTypesAsArray())
-				{
-					itemTags += ::Const.Items.getWeaponTypeName(weaponType) + "/" + invisibleBreakTag;
-				}
-				itemTags = itemTags.slice(0, -1);							// Remove last slash
-				itemTags = itemTags.slice(0, -invisibleBreakTag.len());		// Remove invisible break
-				itemTags += "), ";
+				local weaponTypes = item.HD_getWeaponTypesAsArray().map(@(_type) translate(::Const.Items.getWeaponTypeName(_type)));
+				tags.push(translate("Weapon") + " (" + join(weaponTypes, "/[wbr][/wbr]") + ")");	// The invisible break tag allows line breaks after each slash
 			}
 
-			if (item.isItemType(::Const.Items.ItemType.Shield)) itemTags += "Shield, ";
-			if (item.isItemType(::Const.Items.ItemType.Tool)) itemTags += "Tool, ";
-			if (item.isItemType(::Const.Items.ItemType.OneHanded)) itemTags += "One-Handed, ";
-			if (item.isItemType(::Const.Items.ItemType.TwoHanded)) itemTags += "Two-Handed, ";
+			if (item.isItemType(::Const.Items.ItemType.Shield)) tags.push("Shield");
+			if (item.isItemType(::Const.Items.ItemType.Tool)) tags.push("Tool");
+			if (item.isItemType(::Const.Items.ItemType.OneHanded)) tags.push("One-Handed");
+			if (item.isItemType(::Const.Items.ItemType.TwoHanded)) tags.push("Two-Handed");
 		}
 
 		if (this.m.DamageType.len() != 0 && !this.m.DamageType.contains(::Const.Damage.DamageType.None))
@@ -357,25 +356,18 @@
 			foreach (d in this.m.DamageType.toArray())
 			{
 				local probability = ::Math.round(this.m.DamageType.getProbability(d) * 100);
-				if (probability < 100)
-				{
-					itemTags += probability + "% ";
-				}
-
-				itemTags += ::Const.Damage.getDamageTypeName(d) + " Damage, ";
+				local prefix = probability < 100 ? probability + "% " : "";
+				tags.push(prefix + translate(::Const.Damage.getDamageTypeName(d) + " Damage"));
 			}
 		}
 
 		if (::MSU.isEqual(this, this.getContainer().getAttackOfOpportunity()))
 		{
-			itemTags += "[Attack of Opportunity|Concept.ZoneOfControl], ";
+			tags.push("[Attack of Opportunity|Concept.ZoneOfControl]");
 		}
 
-		if (itemTags != "") itemTags = itemTags.slice(0, -2);
-
-		itemTags = ::Reforged.Mod.Tooltips.parseString(itemTags);
-
-		return ::MSU.Text.color("#1e468f", "Tags: ") + itemTags;
+		local tagText = join(tags.map(@(_tag) translate(_tag)), ", ");
+		return ::MSU.Text.color("#1e468f", translate("Tags:") + " ") + ::Reforged.Mod.Tooltips.parseString(tagText);
 	}
 
 	q.HD_isPrintingUseLog <- function( _targetTile, _forFree )
@@ -471,13 +463,12 @@
 	// We need to do hookTree, because some skills (mostly vanilla) overwrite the getDescription function to deliver dynamic descriptions
 	q.getDescription = @(__original) function()
 	{
-		// Feat: Active Skills may now display a selection of skill tags, if the respective setting has been turned on
 		if (this.isActive() && ::Hardened.Mod.ModSettings.getSetting("DisplaySkillTags").getValue())
 		{
-			// We switcheroo ExpandedSkillTooltips to false, so that MSU does not add their damage types, because we add those now within our tag system
+			// We switcheroo ExpandedSkillTooltips to false, so that MSU does not add their damage types, because we add those within our tag system, see getTooltip
 			local oldExpandedSkillTooltipsSetting = ::MSU.Mod.ModSettings.getSetting("ExpandedSkillTooltips").getValue();
 			::MSU.Mod.ModSettings.getSetting("ExpandedSkillTooltips").Value = false;
-			local ret = this.HD_getSkillTags() + "\n\n" + __original();
+			local ret = __original();
 			::MSU.Mod.ModSettings.getSetting("ExpandedSkillTooltips").Value = oldExpandedSkillTooltipsSetting;
 
 			return ret
@@ -502,6 +493,19 @@
 				entry.text = ::MSU.String.replace(entry.text, "Max Fatigue", ::Reforged.Mod.Tooltips.parseString("[Stamina|Concept.MaximumFatigue]"), true);
 				entry.text = ::MSU.String.replace(entry.text, " Maximum Fatigue", ::Reforged.Mod.Tooltips.parseString(" [Stamina|Concept.MaximumFatigue]"), true);
 				entry.text = ::MSU.String.replace(entry.text, "Maximum Fatigue", "Stamina", true);	// This covers nested tooltips from Reforged
+			}
+
+			// Feat: Active Skills may now display a selection of skill tags, if the respective setting has been turned on
+			// We do this here and not in getDescription, so that translation mods can still recognize the description
+			if (this.isActive() && ::Hardened.Mod.ModSettings.getSetting("DisplaySkillTags").getValue())
+			{
+				foreach (entry in ret)
+				{
+					if (entry.id != 2 || entry.type != "description") continue;
+
+					entry.text = this.HD_getSkillTags() + "\n\n" + entry.text;
+					break;
+				}
 			}
 		}
 
